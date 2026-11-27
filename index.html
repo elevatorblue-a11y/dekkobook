@@ -1,0 +1,1037 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DekkoBook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="DekkoBook is a modern check register for Mac and iPhone. Log what you spend, import your statement, and let DekkoBook match the two. No bank login, no servers of ours, no analytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..700&family=Inter:opsz,wght@14..32,400..600&family=Geist+Mono:wght@400..500&display=swap">
+<style>
+/* Layout: a deep-teal hero cut like the app icon's tile, then quiet register-paper sections; the four petals
+   (gold, cream, terra, green) mark the four ways a bank line can meet what you logged. */
+:root {
+  --bg: #F3F6F5;
+  --bg-2: #E9EFED;
+  --surface: #FFFFFF;
+  --ink: #0F2B31;
+  --muted: #52686B;
+  --faint: #7D9194;
+  --line: rgba(15, 43, 49, .11);
+  --line-strong: rgba(15, 43, 49, .2);
+  --accent: #2F8A67;            /* the app's AccentColor: cleared */
+  --accent-soft: rgba(47, 138, 103, .12);
+  --pending: #2F7BD8;
+  --review: #D9822B;
+  --miss: #C4553A;
+  --gold: #E8B44C;
+  --cream: #F6EFDD;
+  --terra: #C9714F;
+  --green: #2F8A67;
+  --tile-top: #3A8C97;          /* the icon's tile */
+  --tile-bottom: #123E48;
+  --on-tile: #F6EFDD;
+  --on-tile-muted: rgba(246, 239, 221, .72);
+  --shadow: 0 1px 2px rgba(15, 43, 49, .06), 0 12px 32px -12px rgba(15, 43, 49, .18);
+  --shadow-lg: 0 2px 4px rgba(8, 28, 33, .08), 0 40px 80px -24px rgba(8, 28, 33, .45);
+
+  --f-display: "Inter Tight", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --f-body: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --step--1: .8125rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --step-3: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --step-4: clamp(2.6rem, 1.6rem + 3.8vw, 4.6rem);
+  --radius: 22px;
+  --wrap: 1180px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #071A1E; --bg-2: #0B2328; --surface: #0E282E; --ink: #E7EFED; --muted: #9AB0AF; --faint: #6F8A8A;
+    --line: rgba(231, 239, 237, .1); --line-strong: rgba(231, 239, 237, .2);
+    --accent: #5DC097; --accent-soft: rgba(93, 192, 151, .14); --pending: #5AA2F0; --review: #F0A050; --miss: #E9785C;
+    --tile-top: #173F46; --tile-bottom: #081C21;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -12px rgba(0, 0, 0, .6);
+    --shadow-lg: 0 2px 4px rgba(0, 0, 0, .3), 0 40px 80px -24px rgba(0, 0, 0, .8);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #071A1E; --bg-2: #0B2328; --surface: #0E282E; --ink: #E7EFED; --muted: #9AB0AF; --faint: #6F8A8A;
+  --line: rgba(231, 239, 237, .1); --line-strong: rgba(231, 239, 237, .2);
+  --accent: #5DC097; --accent-soft: rgba(93, 192, 151, .14); --pending: #5AA2F0; --review: #F0A050; --miss: #E9785C;
+  --tile-top: #173F46; --tile-bottom: #081C21;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -12px rgba(0, 0, 0, .6);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, .3), 0 40px 80px -24px rgba(0, 0, 0, .8);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: var(--step-0); line-height: 1.6;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--tile-bottom); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 650; line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; margin: 0; }
+p { margin: 0; text-wrap: pretty; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.eyebrow { font-family: var(--f-mono); font-size: var(--step--1); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: var(--step-1); color: var(--muted); max-width: 60ch; line-height: 1.55; }
+section { padding-block: clamp(72px, 9vw, 128px); }
+.section-head { display: grid; gap: 18px; max-width: 760px; margin-bottom: clamp(40px, 5vw, 64px); }
+.section-head h2 { font-size: var(--step-3); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden; color: var(--on-tile);
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(232, 180, 76, .16), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(47, 138, 103, .25), transparent 60%),
+    linear-gradient(170deg, var(--tile-top), var(--tile-bottom) 70%);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.hero::after { /* fine register ruling */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background: repeating-linear-gradient(180deg, transparent 0 39px, rgba(246, 239, 221, .05) 39px 40px);
+  mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
+}
+nav.top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--f-display); font-weight: 600; font-size: 1.3rem; letter-spacing: -.02em; }
+.brand svg { width: 38px; height: 38px; flex: none; }
+.nav-links { display: flex; gap: 28px; font-size: .95rem; }
+.nav-links a { text-decoration: none; color: var(--on-tile-muted); transition: color .2s; }
+.nav-links a:hover { color: var(--on-tile); }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+  font-size: .9rem; font-weight: 500; text-decoration: none; white-space: nowrap;
+  border: 1px solid rgba(246, 239, 221, .28); color: var(--on-tile); background: rgba(246, 239, 221, .06);
+}
+.nav-end { display: flex; align-items: center; gap: 10px; }
+.theme-toggle {
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; padding: 0;
+  border: 1px solid rgba(246, 239, 221, .28); background: rgba(246, 239, 221, .06); color: var(--on-tile);
+  transition: background .2s, transform .3s;
+}
+.theme-toggle:hover { background: rgba(246, 239, 221, .14); }
+.theme-toggle:active { transform: scale(.92) rotate(-20deg); }
+.theme-toggle svg { width: 18px; height: 18px; grid-area: 1 / 1; transition: opacity .25s, transform .35s; }
+.theme-toggle .i-sun { opacity: 0; transform: rotate(-60deg) scale(.6); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .i-sun { opacity: 1; transform: none; }
+  :root:not([data-theme="light"]) .theme-toggle .i-moon { opacity: 0; transform: rotate(60deg) scale(.6); }
+}
+:root[data-theme="dark"] .theme-toggle .i-sun { opacity: 1; transform: none; }
+:root[data-theme="dark"] .theme-toggle .i-moon { opacity: 0; transform: rotate(60deg) scale(.6); }
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-block: clamp(40px, 6vw, 88px) 0; }
+.definition { font-family: var(--f-mono); font-size: var(--step--1); color: var(--on-tile-muted); letter-spacing: .02em; margin-bottom: 26px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.definition b { color: var(--gold); font-weight: 500; }
+.definition i { font-style: normal; opacity: .8; }
+.hero h1 { font-size: var(--step-4); letter-spacing: -.035em; line-height: .98; }
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero .lede { color: var(--on-tile-muted); margin-top: 26px; max-width: 34em; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 14px; font-weight: 500; font-size: 1rem; text-decoration: none; transition: transform .2s, background .2s; }
+.btn-primary { background: var(--cream); color: #0F2B31; }
+.btn-primary:hover { transform: translateY(-1px); }
+.btn-ghost { color: var(--on-tile); border: 1px solid rgba(246, 239, 221, .3); }
+.btn-ghost:hover { background: rgba(246, 239, 221, .08); }
+.btn svg { width: 18px; height: 18px; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 40px; font-size: .92rem; color: var(--on-tile-muted); }
+.hero-facts span { display: inline-flex; align-items: center; gap: 8px; }
+.hero-facts span::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--gold); }
+.hero-facts span:nth-child(2)::before { background: var(--cream); }
+.hero-facts span:nth-child(3)::before { background: var(--terra); }
+.hero-facts span:nth-child(4)::before { background: #5DC097; }
+
+.hero-stage { position: relative; min-height: 560px; display: flex; justify-content: center; align-items: flex-end; }
+.phone {
+  position: relative; width: min(330px, 78vw); aspect-ratio: 1320 / 2868; max-width: 100%;
+  border-radius: 54px; padding: 10px; background: #0b1416;
+  box-shadow: 0 0 0 1.5px rgba(246, 239, 221, .14), var(--shadow-lg);
+}
+.phone .screen { width: 100%; height: 100%; border-radius: 44px; overflow: hidden; background: #000; }
+.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.hero .phone { margin-bottom: -150px; transform: rotate(-2deg); }
+.shot-dark { display: none !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .shot-light { display: none !important; } :root:not([data-theme="light"]) .shot-dark { display: block !important; } }
+:root[data-theme="dark"] .shot-light { display: none !important; }
+:root[data-theme="dark"] .shot-dark { display: block !important; }
+
+/* The match card: what you logged meets the bank's line */
+.match {
+  position: absolute; left: -6%; top: 13%; z-index: 3; width: min(360px, 88%);
+  background: var(--surface); color: var(--ink); border-radius: 20px; padding: 16px; box-shadow: var(--shadow-lg);
+  display: grid; gap: 10px; font-size: .9rem;
+}
+.match-label { display: flex; justify-content: space-between; align-items: center; font-family: var(--f-mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.mrow { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--bg); }
+.mrow .who { font-weight: 550; line-height: 1.25; }
+.mrow .sub { font-size: .78rem; color: var(--muted); line-height: 1.3; }
+.mrow .amt { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-size: .92rem; }
+.bank .who { font-family: var(--f-mono); font-size: .78rem; font-weight: 500; letter-spacing: .02em; }
+.status { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; }
+.s-pending { background: var(--pending); width: 10px; height: 10px; margin: 4px; }
+.s-cleared { background: var(--accent); }
+.s-bank { border: 1.5px dashed var(--faint); color: var(--faint); background: none; }
+.match .result { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-weight: 550; }
+.match .result small { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; }
+.match .logged, .match .bank { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .match .logged { animation: logged 7s ease-in-out infinite; }
+  .match .bank { animation: bankline 7s ease-in-out infinite; }
+  .match .result { animation: result 7s ease-in-out infinite; }
+  .match .logged .status { animation: dot 7s ease-in-out infinite; }
+}
+@keyframes logged { 0%, 8% { transform: translateY(-6px); } 30%, 92% { transform: translateY(0); } 100% { transform: translateY(-6px); } }
+@keyframes bankline { 0%, 8% { transform: translateY(10px); opacity: .55; } 30%, 92% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(10px); opacity: .55; } }
+@keyframes result { 0%, 30% { opacity: .6; transform: scale(.98); } 40%, 92% { opacity: 1; transform: scale(1); } 100% { opacity: .6; } }
+@keyframes dot { 0%, 32% { background: var(--pending); } 40%, 92% { background: var(--accent); } 100% { background: var(--pending); } }
+
+/* ---------- Different ---------- */
+.versus { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+.versus > div { padding: clamp(24px, 3.5vw, 44px); display: grid; gap: 26px; align-content: start; }
+.versus .them { background: var(--bg-2); }
+.versus h3 { font-size: var(--step-2); }
+.versus .tag { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
+.versus .us .tag { color: var(--accent); }
+.versus dl { margin: 0; display: grid; gap: 20px; }
+.versus dt { font-weight: 600; font-size: .95rem; }
+.versus dd { margin: 4px 0 0; color: var(--muted); font-size: .98rem; }
+.versus .us dt::before { content: "✓"; color: var(--accent); margin-right: 8px; font-weight: 700; }
+.versus .them dt::before { content: "–"; color: var(--faint); margin-right: 8px; }
+.aside-note { margin-top: 28px; color: var(--muted); max-width: 70ch; font-size: .98rem; }
+
+/* ---------- How ---------- */
+.how { background: var(--bg-2); }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; counter-reset: step; }
+.step { background: var(--surface); border-radius: var(--radius); padding: 26px; display: grid; gap: 12px; align-content: start; border: 1px solid var(--line); position: relative; }
+.step::before { counter-increment: step; content: counter(step); font-family: var(--f-mono); font-size: .8rem; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--chip, var(--gold)); color: #0F2B31; font-weight: 500; }
+.step:nth-child(2) { --chip: var(--cream); }
+.step:nth-child(3) { --chip: var(--terra); }
+.step:nth-child(4) { --chip: #5DC097; }
+.step h3 { font-size: 1.35rem; letter-spacing: -.015em; }
+.step p { color: var(--muted); font-size: .98rem; }
+.step .meta { font-family: var(--f-mono); font-size: .74rem; color: var(--faint); letter-spacing: .02em; margin-top: 4px; }
+
+/* Mac register mock */
+.mac { margin-top: clamp(40px, 5vw, 64px); border-radius: 16px; overflow: hidden; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg); }
+.mac-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+.mac-bar i { width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; }
+.mac-bar i:nth-child(2) { background: #FEBC2E; } .mac-bar i:nth-child(3) { background: #28C840; }
+.mac-bar span { margin-left: 12px; font-size: .82rem; font-weight: 600; color: var(--muted); }
+.mac-body { display: grid; grid-template-columns: 190px minmax(0, 1fr); min-height: 380px; }
+.mac-side { border-right: 1px solid var(--line); padding: 16px 10px; display: grid; gap: 2px; align-content: start; font-size: .86rem; background: var(--bg); }
+.mac-side b { font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); font-weight: 500; padding: 10px 10px 6px; font-family: var(--f-mono); }
+.mac-side div { padding: 6px 10px; border-radius: 7px; display: flex; justify-content: space-between; color: var(--muted); }
+.mac-side .on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.mac-side em { font-style: normal; font-family: var(--f-mono); font-size: .74rem; }
+.mac-main { min-width: 0; padding: 16px 18px; display: grid; gap: 12px; align-content: start; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chips span { font-size: .76rem; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.chips .on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.table-scroll { overflow-x: auto; }
+table.reg { width: 100%; border-collapse: collapse; font-size: .84rem; min-width: 720px; }
+.reg th { text-align: left; font-weight: 500; color: var(--faint); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; padding: 8px 10px; border-bottom: 1px solid var(--line); font-family: var(--f-mono); }
+.reg td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.reg td.r, .reg th.r { text-align: right; }
+.reg .payee { font-weight: 550; }
+.reg .memo { color: var(--faint); font-size: .76rem; }
+.reg .memo .tip { color: var(--accent); }
+.reg .cat { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.reg .cat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--faint)); }
+.reg .st { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font-size: 10px; font-weight: 700; }
+.st.cl { background: var(--accent); color: #fff; }
+.st.pe { background: var(--pending); width: 9px; height: 9px; margin: 4.5px; }
+.st.nl { border: 1.5px dashed var(--faint); color: var(--faint); }
+.st.ca { border: 1.5px solid var(--gold); color: var(--gold); }
+.reg tr.month td { color: var(--accent); font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; padding-top: 14px; border-bottom: none; }
+.reg .bal { color: var(--muted); }
+.reg .in { color: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .84rem; color: var(--muted); margin-top: 18px; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ---------- Matching ---------- */
+.kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.kind { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); display: grid; gap: 16px; align-content: start; position: relative; overflow: hidden; }
+.kind-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.kind h3 { font-size: 1.5rem; display: flex; align-items: center; gap: 12px; }
+.petal { width: 22px; height: 22px; border-radius: 7px 7px 7px 7px; background: var(--p); flex: none; box-shadow: inset 0 -2px 0 rgba(0,0,0,.08); }
+.petal.round-tr { border-top-right-radius: 22px; }
+.petal.round-br { border-bottom-right-radius: 22px; }
+.petal.round-bl { border-bottom-left-radius: 14px; }
+.petal.round-tl { border-top-left-radius: 14px; }
+.outcome { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
+.outcome.auto { background: var(--accent-soft); color: var(--accent); }
+.outcome.ask { background: color-mix(in srgb, var(--review) 15%, transparent); color: var(--review); }
+.kind p { color: var(--muted); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.pair > div { background: var(--bg); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; min-width: 0; }
+.pair small { font-family: var(--f-mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.pair b { font-weight: 550; font-size: .95rem; overflow-wrap: anywhere; }
+.pair .bank b { font-family: var(--f-mono); font-size: .8rem; font-weight: 500; }
+.pair .num { font-size: .95rem; }
+.pair .d { font-size: .78rem; color: var(--muted); }
+.reason { font-size: .9rem; padding: 10px 14px; border-radius: 12px; border: 1px dashed var(--line-strong); color: var(--ink); }
+.reason .q { font-weight: 600; }
+.reason .btns { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.reason .btns span { font-size: .78rem; padding: 4px 10px; border-radius: 8px; background: var(--bg-2); color: var(--muted); }
+.reason .btns span:first-child { background: var(--accent); color: #fff; }
+.rules-strip { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.rules-strip div { padding: 22px 24px; border-radius: var(--radius); border: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
+.rules-strip h4 { margin: 0; font-size: 1rem; font-weight: 600; }
+.rules-strip p { color: var(--muted); font-size: .94rem; }
+
+/* ---------- Features bento ---------- */
+.features { background: var(--bg-2); }
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 34px); display: grid; gap: 14px; align-content: start; overflow: hidden; min-width: 0; }
+.tile h3 { font-size: var(--step-2); letter-spacing: -.02em; }
+.tile p { color: var(--muted); }
+.tile ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: .95rem; color: var(--muted); }
+.tile li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; }
+.tile li::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); margin-top: .62em; }
+.span-6 { grid-column: span 6; } .span-4 { grid-column: span 4; } .span-3 { grid-column: span 3; } .span-2 { grid-column: span 2; }
+.tile.split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.tile.split > div:first-child { display: grid; gap: 14px; }
+
+/* Siri mock */
+.siri { display: grid; gap: 10px; justify-items: start; padding: 22px; border-radius: 26px; background: linear-gradient(160deg, var(--tile-top), var(--tile-bottom)); color: var(--on-tile); font-size: .95rem; }
+.bubble { padding: 10px 14px; border-radius: 16px; background: rgba(246, 239, 221, .1); max-width: 90%; }
+.bubble.me { justify-self: end; background: var(--cream); color: #0F2B31; }
+.siri-card { width: 100%; background: rgba(8, 28, 33, .55); border: 1px solid rgba(246, 239, 221, .14); border-radius: 18px; padding: 14px 16px; display: grid; gap: 4px; }
+.siri-card .row { display: flex; justify-content: space-between; gap: 12px; }
+.siri-card .num { color: var(--gold); }
+.badge { justify-self: start; font-size: .72rem; padding: 3px 9px; border-radius: 999px; background: rgba(246, 239, 221, .14); font-family: var(--f-mono); letter-spacing: .04em; }
+.glow { width: 100%; height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--terra), #5DC097, var(--tile-top)); opacity: .85; }
+
+.tile:has(.shot-inline) { display: flex; flex-direction: column; }
+.shot-inline { display: flex; justify-content: center; margin-top: auto; padding-top: 12px; } /* phones sit on the tile's floor, so side-by-side tiles line up */
+.shot-inline .phone { width: min(280px, 100%); border-radius: 46px; padding: 8px; box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-lg); }
+.shot-inline .phone .screen { border-radius: 38px; }
+
+/* Widgets */
+.widgets { display: flex; gap: 14px; flex-wrap: wrap; }
+.widget { width: 158px; aspect-ratio: 1; border-radius: 26px; padding: 16px; background: var(--bg); border: 1px solid var(--line); display: grid; align-content: space-between; font-size: .8rem; }
+.widget .t { font-weight: 600; color: var(--muted); font-size: .74rem; }
+.widget .big { font-family: var(--f-display); font-size: 1.7rem; font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+.widget .s { color: var(--muted); font-size: .74rem; }
+.bar { position: relative; height: 7px; border-radius: 999px; background: var(--line); }
+.bar i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--accent); }
+.bar b { position: absolute; top: -3px; width: 2px; height: 13px; background: var(--ink); border-radius: 2px; opacity: .55; }
+.widget.counts { gap: 6px; }
+.widget.counts div { display: flex; justify-content: space-between; }
+.widget.counts .num { font-weight: 500; }
+.control { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 2rem; font-weight: 300; align-self: center; }
+
+/* Import mock */
+.import-mock { display: grid; gap: 8px; padding: 16px; border-radius: 18px; background: var(--bg); border: 1px solid var(--line); font-size: .86rem; }
+.import-mock .line { display: flex; justify-content: space-between; gap: 12px; }
+.import-mock .ok { color: var(--accent); }
+.import-mock .skip { color: var(--faint); }
+
+/* ---------- Privacy ---------- */
+.privacy { background: linear-gradient(170deg, var(--tile-bottom), #06171b); color: var(--on-tile); position: relative; overflow: hidden; }
+.privacy .eyebrow { color: var(--gold); }
+.privacy .lede { color: var(--on-tile-muted); }
+.privacy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: rgba(246, 239, 221, .1); border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(246, 239, 221, .1); }
+.privacy-grid > div { background: rgba(6, 23, 27, .65); padding: clamp(22px, 3vw, 34px); display: grid; gap: 10px; align-content: start; }
+.privacy-grid h3 { font-size: 1.3rem; letter-spacing: -.015em; }
+.privacy-grid p { color: var(--on-tile-muted); font-size: .98rem; }
+.privacy-grid .k { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+
+/* ---------- Devices ---------- */
+.devices { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.device { border-radius: var(--radius); padding: clamp(24px, 3.5vw, 40px); border: 1px solid var(--line); background: var(--surface); display: grid; gap: 16px; align-content: start; }
+.device h3 { font-size: var(--step-2); }
+.device .k { font-family: var(--f-mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.sync-line { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; justify-content: center; color: var(--muted); font-size: .95rem; padding: 6px 0; flex-wrap: wrap; text-align: center; }
+.sync-line::before, .sync-line::after { content: ""; flex: 1 1 40px; max-width: 220px; height: 1px; background: var(--line-strong); }
+
+/* ---------- FAQ ---------- */
+.faq { display: grid; gap: 0; border-top: 1px solid var(--line); max-width: 860px; }
+.faq details { border-bottom: 1px solid var(--line); padding-block: 22px; }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; font-family: var(--f-display); font-size: 1.25rem; font-weight: 600; letter-spacing: -.015em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--f-mono); font-weight: 400; color: var(--accent); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { color: var(--muted); margin-top: 12px; max-width: 68ch; }
+
+/* ---------- Footer ---------- */
+.closing { text-align: left; display: grid; gap: 22px; justify-items: start; }
+.closing h2 { font-size: var(--step-3); max-width: 18ch; }
+footer { border-top: 1px solid var(--line); padding-block: 36px 48px; color: var(--faint); font-size: .88rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+footer .brand { font-size: 1.05rem; color: var(--ink); }
+footer .brand svg { width: 28px; height: 28px; }
+
+/* ---------- Responsive ---------- */
+/* Watch how: the how-to videos (website/videos, made from a made-up test ledger) */
+.videos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
+.video { margin: 0; display: grid; gap: 10px; align-content: start; }
+.video video { width: 100%; aspect-ratio: 720 / 1560; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); display: block; }
+.video figcaption { font-size: var(--step--1); color: var(--muted); }
+.video figcaption strong { display: block; color: var(--ink); font-weight: 600; }
+.videos-note { margin-top: 22px; font-size: var(--step--1); color: var(--faint); }
+@media (max-width: 1020px) {
+  .videos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(200px, 42%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+  .video { scroll-snap-align: start; }
+}
+@media (max-width: 560px) { .videos { grid-auto-columns: 72%; } }
+
+@media (max-width: 1020px) {
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .span-4, .span-3, .span-2 { grid-column: span 6; }
+  .tile.split { grid-template-columns: minmax(0, 1fr); }
+  .rules-strip { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-stage { min-height: 0; padding-top: 20px; }
+  .match { left: 0; top: 4%; }
+  .versus, .kinds, .devices, .privacy-grid { grid-template-columns: minmax(0, 1fr); }
+  .mac-body { grid-template-columns: minmax(0, 1fr); }
+  .mac-side { display: none; }
+}
+@media (max-width: 560px) {
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .match { position: relative; left: auto; top: auto; width: 100%; margin-bottom: 24px; }
+  .hero-stage { flex-direction: column; align-items: center; }
+  .hero .phone { transform: none; }
+  .nav-cta { display: none; }
+}
+
+/* ---------- Scroll motion ----------
+   Tied to scroll position (no timers, no observers), so it plays forward and backward with the reader's hand.
+   Anything already on screen is at its finished state; browsers without scroll timelines show the page still. */
+main { overflow-x: clip; } /* cards sliding in from the side never widen the page */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Hero: the text drifts up and dims, the phone rises and straightens, the match card floats faster. */
+    .hero-grid > div:first-child { animation: hero-text linear both; animation-timeline: scroll(root); animation-range: 0px 640px; }
+    .hero .phone { animation: hero-phone linear both; animation-timeline: scroll(root); animation-range: 0px 700px; }
+    .hero .match { animation: hero-card linear both; animation-timeline: scroll(root); animation-range: 0px 700px; }
+
+    /* Section headings rise into place. */
+    .section-head > * { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+    .section-head > :nth-child(2) { animation-range: entry 5% cover 32%; }
+    .section-head > :nth-child(3) { animation-range: entry 10% cover 36%; }
+
+    /* Cards come up in a staggered wave. */
+    .step, .tile, .device, .rules-strip > div, .faq details, .versus > div, .closing > * {
+      animation: card-in linear both; animation-timeline: view(); animation-range: entry 0% cover 30%;
+    }
+    .step:nth-child(2), .rules-strip > div:nth-child(2), .devices > .device:nth-child(2), .versus > div:nth-child(2) { animation-range: entry 8% cover 36%; }
+    .step:nth-child(3), .rules-strip > div:nth-child(3) { animation-range: entry 16% cover 42%; }
+    .step:nth-child(4) { animation-range: entry 24% cover 48%; }
+
+    /* The Mac window tips up from the table, Apple-style. */
+    .mac { transform-origin: 50% 100%; animation: tilt-up linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+
+    /* The four kinds of match slide in from alternating sides. */
+    .kind:nth-child(odd) { animation: from-left linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .kind:nth-child(even) { animation: from-right linear both; animation-timeline: view(); animation-range: entry 6% cover 40%; }
+    .kind .pair, .kind .reason { animation: rise linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+
+    /* Screenshots inside tiles glide a little slower than the page. */
+    .shot-inline .phone { animation: drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+
+    /* Siri's conversation builds one bubble at a time. */
+    .siri > * { animation: rise linear both; animation-timeline: view(); }
+    .siri > :nth-child(1) { animation-range: entry 0% cover 25%; }
+    .siri > :nth-child(2) { animation-range: entry 6% cover 29%; }
+    .siri > :nth-child(3) { animation-range: entry 12% cover 33%; }
+    .siri > :nth-child(4) { animation-range: entry 18% cover 37%; }
+    .siri > :nth-child(5) { animation-range: entry 24% cover 41%; }
+    .siri > :nth-child(6) { animation-range: entry 30% cover 45%; }
+    .siri > :nth-child(7) { animation-range: entry 36% cover 49%; }
+    .siri > :nth-child(8) { animation-range: entry 42% cover 52%; }
+
+    /* Widgets pop, the budget bar fills. */
+    .widget, .control { animation: pop linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+    .widget:nth-child(2) { animation-range: entry 16% cover 44%; }
+    .control { animation-range: entry 22% cover 48%; }
+    .widget .bar i { animation: fill linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
+
+    /* Privacy cells light up across the grid. */
+    .privacy-grid > div { animation: glow-in linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .privacy-grid > div:nth-child(3n+2) { animation-range: entry 8% cover 36%; }
+    .privacy-grid > div:nth-child(3n) { animation-range: entry 16% cover 42%; }
+
+    /* Register rows type themselves in. */
+    .reg tbody tr { animation: row-in linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+  }
+}
+@keyframes hero-text { to { transform: translateY(-48px); opacity: .35; } }
+@keyframes hero-phone { from { transform: rotate(-2deg); } to { transform: translateY(-70px) rotate(0deg) scale(1.04); } }
+@keyframes hero-card { to { transform: translateY(-130px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes card-in { from { opacity: 0; transform: translateY(56px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes tilt-up { from { opacity: .3; transform: perspective(1600px) rotateX(22deg) scale(.9) translateY(40px); } to { opacity: 1; transform: perspective(1600px) rotateX(0) scale(1); } }
+@keyframes from-left { from { opacity: 0; transform: translateX(-64px); } to { opacity: 1; transform: none; } }
+@keyframes from-right { from { opacity: 0; transform: translateX(64px); } to { opacity: 1; transform: none; } }
+@keyframes drift { from { transform: translateY(48px); } to { transform: translateY(-36px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: none; } }
+@keyframes fill { from { width: 0; } }
+@keyframes glow-in { from { opacity: 0; transform: translateY(24px); background-color: rgba(232, 180, 76, .12); } to { opacity: 1; transform: none; } }
+@keyframes row-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="top" aria-label="Main">
+      <a class="brand" href="#top" id="top">
+        <svg viewBox="0 0 1024 1024" aria-hidden="true">
+          <defs>
+            <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A8C97"/><stop offset="1" stop-color="#123E48"/></linearGradient>
+            <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5C866"/><stop offset="1" stop-color="#E2A944"/></linearGradient>
+            <linearGradient id="pc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCF8EC"/><stop offset="1" stop-color="#EDE3CB"/></linearGradient>
+            <linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DD8763"/><stop offset="1" stop-color="#BF6747"/></linearGradient>
+            <linearGradient id="pn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B9C77"/><stop offset="1" stop-color="#28805E"/></linearGradient>
+          </defs>
+          <rect width="1024" height="1024" rx="230" fill="url(#tile)"/>
+          <path fill="url(#pg)" d="M159.92,484.00 L159.92,346.84 C159.92,288.43 159.92,259.23 169.86,227.79 C182.36,193.47 209.39,166.43 243.72,153.94 C275.15,144.00 304.36,144.00 362.77,144.00 L499.92,144.00 A12,12 0 0,1 511.92,156.00 L511.92,484.00 A12,12 0 0,1 499.92,496.00 L171.92,496.00 A12,12 0 0,1 159.92,484.00 Z"/>
+          <path fill="url(#pc)" d="M543.92,484.00 L543.92,157.10 A12,12 0 0,1 556.87,145.14 A368,368 0 0,1 894.78,483.06 A12,12 0 0,1 882.82,496.00 L555.92,496.00 A12,12 0 0,1 543.92,484.00 Z"/>
+          <path fill="url(#pt)" d="M159.92,540.00 L159.92,677.16 C159.92,735.57 159.92,764.77 169.86,796.21 C182.36,830.53 209.39,857.57 243.72,870.06 C275.15,880.00 304.36,880.00 362.77,880.00 L499.92,880.00 A12,12 0 0,0 511.92,868.00 L511.92,540.00 A12,12 0 0,0 499.92,528.00 L171.92,528.00 A12,12 0 0,0 159.92,540.00 Z"/>
+          <path fill="url(#pn)" d="M543.92,540.00 L543.92,866.90 A12,12 0 0,0 556.87,878.86 A368,368 0 0,0 894.78,540.94 A12,12 0 0,0 882.82,528.00 L555.92,528.00 A12,12 0 0,0 543.92,540.00 Z"/>
+        </svg>
+        DekkoBook
+      </a>
+      <div class="nav-links">
+        <a href="#different">Why it's different</a>
+        <a href="#matching">Matching</a>
+        <a href="#features">Features</a>
+        <a href="#watch">Videos</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-end">
+        <span class="pill nav-cta">Coming to the App Store</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <p class="definition"><b>dekko</b> <i>/ˈdɛk.oʊ/ · noun, British slang</i> <span>a quick look.</span></p>
+        <h1>Take a quick look at your money. <em>Know it's right.</em></h1>
+        <p class="lede">DekkoBook is a check register for Mac and iPhone. Log what you spend as you go, bring in your bank statement when it arrives, and DekkoBook matches the two, tips included. It never asks for your bank password, and your ledger stays on your devices and in your own iCloud.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#matching">See how matching works
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+          <a class="btn btn-ghost" href="#different">Why no bank login?</a>
+        </div>
+        <div class="hero-facts">
+          <span>Mac and iPhone</span><span>No bank login</span><span>No analytics</span><span>Syncs through your iCloud</span>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="match" aria-label="Example: a logged purchase matched to a bank line with a tip">
+          <div class="match-label"><span>Matching</span><span>Example</span></div>
+          <div class="mrow logged">
+            <span class="status s-pending" aria-hidden="true"></span>
+            <div><div class="who">Luigi's Trattoria</div><div class="sub">You logged · Dining · ·4021 · Nov 21</div></div>
+            <span class="amt">−$48.00</span>
+          </div>
+          <div class="mrow bank">
+            <span class="status s-bank" aria-hidden="true">?</span>
+            <div><div class="who">LUIGIS TRATTORIA 4021</div><div class="sub">Bank statement · posted Nov 23</div></div>
+            <span class="amt">−$57.60</span>
+          </div>
+          <div class="result">
+            <span class="status s-cleared" aria-hidden="true">✓</span>
+            <div>Cleared: tip of $9.60 added<small>Logged $48.00 + $9.60 tip. Your typed amount is kept.</small></div>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="screen">
+            <img class="shot-light" src="images/bills-light.jpg" alt="DekkoBook on iPhone: the Bills tab for November, with a calendar of recurring bills and totals for the month">
+            <img class="shot-dark" src="images/bills-dark.jpg" alt="DekkoBook on iPhone in dark mode: the Bills tab for November">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="different">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why it's different</p>
+        <h2>Most budgeting apps start by asking for your bank password.</h2>
+        <p class="lede">They pass it to a data company that signs in to your bank for you, copy your transactions to their servers, and sort them after the money is gone. DekkoBook works the way a checkbook does: you write it down, then you check it against the bank.</p>
+      </div>
+
+      <div class="versus">
+        <div class="them">
+          <div><p class="tag">Apps that link to your bank</p><h3>A feed of what already happened</h3></div>
+          <dl>
+            <div><dt>Signing in</dt><dd>Your bank login goes to a third party, which keeps a standing connection to your accounts.</dd></div>
+            <div><dt>Where your data lives</dt><dd>On the company's servers, under their account, with their privacy policy.</dd></div>
+            <div><dt>What you see</dt><dd>Transactions a day or more after they post, guessed into categories.</dd></div>
+            <div><dt>When it breaks</dt><dd>Connections drop. You re-link, re-verify, and wonder what was missed.</dd></div>
+          </dl>
+        </div>
+        <div class="us">
+          <div><p class="tag">DekkoBook</p><h3>What you meant to spend, checked against what you were charged</h3></div>
+          <dl>
+            <div><dt>Signing in</dt><dd>There's nothing to sign in to. Statements come in as files you download from your bank.</dd></div>
+            <div><dt>Where your data lives</dt><dd>On your Mac and iPhone, synced through your own private iCloud. We run no servers.</dd></div>
+            <div><dt>What you see</dt><dd>A purchase the moment you log it, and your budget with it, days before the bank posts it.</dd></div>
+            <div><dt>When it breaks</dt><dd>It doesn't depend on a connection to your bank, so there's nothing to break.</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="aside-note">Logging takes a few seconds, and it's the point. When you note a purchase as you make it, you notice it. Then the statement does the checking for you: anything you forgot shows up as Not logged, and anything the bank charged differently shows up for review.</p>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Log it. Import it. Let it match.</h2>
+        <p class="lede">The same rhythm as balancing a checkbook, with the tedious part done for you.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Log it</h3>
+          <p>Type the amount and the payee. DekkoBook fills in that payee's usual category and card. On iPhone, ask Siri or press the Action button.</p>
+          <p class="meta">⌘N on Mac · Log tab · Siri</p>
+        </div>
+        <div class="step">
+          <h3>Bring in the statement</h3>
+          <p>Drop in a PDF statement or a CSV download, on Mac or iPhone. You see every line and the totals before anything is saved, and lines already on file are skipped.</p>
+          <p class="meta">PDF · CSV · Open in DekkoBook</p>
+        </div>
+        <div class="step">
+          <h3>DekkoBook matches</h3>
+          <p>Each purchase you logged is paired with its bank line. Exact amounts and normal tips clear by themselves. Your typed amount is kept beside the bank's.</p>
+          <p class="meta">Automatic · deterministic</p>
+        </div>
+        <div class="step">
+          <h3>Review what's left</h3>
+          <p>Reconcile shows four counts: Matched, Needs review, Not logged and Still pending. Each pair says why it's there, with one button to settle it.</p>
+          <p class="meta">Match · Not the same · Add · Ignore</p>
+        </div>
+      </div>
+
+      <div class="mac" role="img" aria-label="Illustration of the DekkoBook register on Mac with example entries">
+        <div class="mac-bar"><i></i><i></i><i></i><span>DekkoBook — Register</span></div>
+        <div class="mac-body">
+          <div class="mac-side">
+            <b>Ledger</b>
+            <div class="on">Register <em>⌘1</em></div>
+            <div>Reconcile <em>3</em></div>
+            <div>Budget <em>⌘3</em></div>
+            <div>Bills <em>2</em></div>
+            <b>Accounts</b>
+            <div>Everyday Checking</div>
+            <div>Cash</div>
+          </div>
+          <div class="mac-main">
+            <div class="chips"><span class="on">All</span><span>Pending 2</span><span>Cleared</span><span>Not logged 1</span><span>Posted</span><span>Cash</span></div>
+            <div class="table-scroll">
+              <table class="reg">
+                <thead><tr><th>Date</th><th>Payee</th><th>Category</th><th>Status</th><th class="r">Payment</th><th class="r">Deposit</th><th class="r">Balance</th></tr></thead>
+                <tbody>
+                  <tr class="month"><td colspan="7">NOVEMBER 2026</td></tr>
+                  <tr><td class="num">11/25</td><td><div class="payee">Cedar Coffee</div><div class="memo">·4021 · via Siri</div></td><td><span class="cat" style="--c: var(--terra)">Coffee &amp; Treats</span></td><td><span class="st pe" title="Pending"></span></td><td class="r num">6.75</td><td class="r num"></td><td class="r num bal">3,912.48</td></tr>
+                  <tr><td class="num">11/24</td><td><div class="payee">Riverside Market</div><div class="memo">·7730</div></td><td><span class="cat" style="--c: var(--green)">Groceries</span></td><td><span class="st pe" title="Pending"></span></td><td class="r num">84.12</td><td class="r num"></td><td class="r num bal">3,919.23</td></tr>
+                  <tr><td class="num">11/22</td><td><div class="payee">Pine Street Hardware</div><div class="memo">Bank line · ·4021</div></td><td><span class="cat" style="--c: var(--gold)">Home</span></td><td><span class="st nl" title="Not logged">?</span></td><td class="r num">23.18</td><td class="r num"></td><td class="r num bal">4,003.35</td></tr>
+                  <tr><td class="num">11/21</td><td><div class="payee">Luigi's Trattoria</div><div class="memo">·4021 · <span class="tip">logged $48.00 + $9.60 tip</span></div></td><td><span class="cat" style="--c: var(--terra)">Dining</span></td><td><span class="st cl" title="Cleared">✓</span></td><td class="r num">57.60</td><td class="r num"></td><td class="r num bal">4,026.53</td></tr>
+                  <tr><td class="num">11/20</td><td><div class="payee">Farmers market</div><div class="memo">Cash · peaches</div></td><td><span class="cat" style="--c: var(--green)">Groceries</span></td><td><span class="st ca" title="Cash">$</span></td><td class="r num">18.00</td><td class="r num"></td><td class="r num bal">—</td></tr>
+                  <tr><td class="num">11/20</td><td><div class="payee">Paycheck</div><div class="memo">Direct deposit</div></td><td><span class="cat" style="--c: var(--accent)">Income</span></td><td><span class="st cl" title="Cleared">✓</span></td><td class="r num"></td><td class="r num in">2,140.00</td><td class="r num bal">4,084.13</td></tr>
+                  <tr><td class="num">11/18</td><td><div class="payee">Northstar Fiber</div><div class="memo">·7730 · Autopay</div></td><td><span class="cat" style="--c: #6C7FD8">Utilities</span></td><td><span class="st cl" title="Cleared">✓</span></td><td class="r num">79.99</td><td class="r num"></td><td class="r num bal">1,944.13</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <span><span class="st pe" style="display:inline-block;border-radius:50%;background:var(--pending);width:9px;height:9px"></span> Pending: logged, waiting for the bank</span>
+        <span style="color:var(--accent)">✓ <span style="color:var(--muted)">Cleared: matched to a bank line</span></span>
+        <span>? Not logged: the bank has it, you don't</span>
+        <span style="color:var(--gold)">$ <span style="color:var(--muted)">Cash: never needs a statement</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="matching">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Matching</p>
+        <h2>It knows a tip from a mistake.</h2>
+        <p class="lede">For every purchase you logged, DekkoBook looks for a bank line with the same direction of money, on the same card, dated from three days before to six days after. Then it decides what kind of pair it found. The same ledger always matches the same way.</p>
+      </div>
+
+      <div class="kinds">
+        <article class="kind">
+          <div class="kind-head"><h3><span class="petal round-tl" style="--p: var(--gold)"></span>Exact</h3><span class="outcome auto">Clears by itself</span></div>
+          <p>Same amount to the cent. When the same store has three charges that day, it takes the one that matches, not the first one.</p>
+          <div class="pair">
+            <div><small>You logged</small><b>Target</b><span class="num">−$116.06</span><span class="d">Nov 12 · ·7730</span></div>
+            <div class="bank"><small>Statement</small><b>TARGET 00012345</b><span class="num">−$116.06</span><span class="d">Nov 13</span></div>
+          </div>
+        </article>
+
+        <article class="kind">
+          <div class="kind-head"><h3><span class="petal round-tr" style="--p: var(--cream); box-shadow: inset 0 0 0 1px var(--line-strong)"></span>Tip</h3><span class="outcome auto">Clears by itself</span></div>
+          <p>You logged the bill before the tip. In a tipping category like Dining, Coffee or Personal care, a bank amount up to 30% higher from a payee that looks the same is a tip. The register shows both numbers.</p>
+          <div class="pair">
+            <div><small>You logged</small><b>Nouveau Salon</b><span class="num">−$80.00</span><span class="d">Nov 8 · Personal care</span></div>
+            <div class="bank"><small>Statement</small><b>NOUVEAU SALON SPA</b><span class="num">−$94.00</span><span class="d">Nov 10</span></div>
+          </div>
+          <div class="reason">Tip of $14.00 added · <span style="color:var(--muted)">logged $80.00 + $14.00 tip</span></div>
+        </article>
+
+        <article class="kind">
+          <div class="kind-head"><h3><span class="petal round-bl" style="--p: var(--terra)"></span>Amount differs</h3><span class="outcome ask">Asks you</span></div>
+          <p>The payee looks right and the amount is close (within $15 or 25%), but there's no reason to expect a tip. DekkoBook won't guess. It shows you the pair and says why.</p>
+          <div class="pair">
+            <div><small>You logged</small><b>Valley Gas</b><span class="num">−$45.00</span><span class="d">Nov 2 · Gas &amp; Auto</span></div>
+            <div class="bank"><small>Statement</small><b>VALLEY GAS #44</b><span class="num">−$50.00</span><span class="d">Nov 3</span></div>
+          </div>
+          <div class="reason">Amount differs by +$5.00, no tip expected for Gas &amp; Auto
+            <div class="btns"><span>Match, use bank amount</span><span>Not the same</span></div></div>
+        </article>
+
+        <article class="kind">
+          <div class="kind-head"><h3><span class="petal round-br" style="--p: var(--green)"></span>Near date</h3><span class="outcome ask">Asks you</span></div>
+          <p>Same amount, same payee, but up to two weeks off: a date typed wrong, or a charge that posted late. Exact amount and payee are strong evidence, so DekkoBook asks right after you save.</p>
+          <div class="pair">
+            <div><small>You logged</small><b>Lakeside Dental</b><span class="num">−$120.00</span><span class="d">Nov 4</span></div>
+            <div class="bank"><small>Statement</small><b>LAKESIDE DENTAL GRP</b><span class="num">−$120.00</span><span class="d">Oct 25</span></div>
+          </div>
+          <div class="reason"><span class="q">Is this the Oct 25 charge?</span>
+            <div class="btns"><span>Match</span><span>Not the same</span><span>Decide Later</span></div></div>
+        </article>
+      </div>
+
+      <div class="rules-strip">
+        <div><h4>Nothing slips through</h4><p>A bank line with no entry shows in the register as Not logged, so the register is always complete. Add it, Ignore it, or Add All.</p></div>
+        <div><h4>Your rules, in your words</h4><p>Merchant rules turn "SQ *CEDAR COFFEE 0412" into Cedar Coffee, in Coffee &amp; Treats. Change a category once and DekkoBook offers to always do it.</p></div>
+        <div><h4>Undo is always there</h4><p>Unmatch puts back the amount you typed and remembers the pair was wrong, so it won't be suggested again.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Everyday</p>
+        <h2>Built for the moment you pay, and the evening you check.</h2>
+      </div>
+
+      <div class="bento">
+        <article class="tile split span-6">
+          <div>
+            <p class="eyebrow">iPhone · Siri · Action button</p>
+            <h3>Log a purchase without opening the app.</h3>
+            <p>Say "Log a purchase in DekkoBook", or press the Action button on your way out of the store. Siri asks how much and where, offers your usual category and card, and shows a check before saving.</p>
+            <ul>
+              <li>Works from Siri, Spotlight, Shortcuts, Control Center and the Lock Screen.</li>
+              <li>On a locked iPhone it speaks no budget figures or past amounts.</li>
+              <li>Entries carry a small "via Siri" badge, and Undo is there for 30 minutes.</li>
+            </ul>
+          </div>
+          <div class="siri" aria-label="Example Siri conversation logging a purchase">
+            <div class="bubble me">Log a purchase in DekkoBook</div>
+            <div class="bubble">How much?</div>
+            <div class="bubble me">$6.75</div>
+            <div class="bubble">Where?</div>
+            <div class="bubble me">Cedar Coffee</div>
+            <div class="siri-card">
+              <div class="row"><span>Cedar Coffee</span><span class="num">−$6.75</span></div>
+              <div class="row" style="opacity:.75;font-size:.85rem"><span>Coffee &amp; Treats · ·4021</span><span>Today</span></div>
+            </div>
+            <div class="bubble">Logged. You have $41.60 left for Coffee &amp; Treats this month.</div>
+            <div class="glow" aria-hidden="true"></div>
+          </div>
+        </article>
+
+        <article class="tile span-3">
+          <p class="eyebrow">Budget</p>
+          <h3>Budgets that remember every month.</h3>
+          <p>Raise this month's grocery budget and it carries into the months after. Change a past month and only that month changes. Bars go amber at 85% and red over budget, with six months of history beside each category.</p>
+          <div class="shot-inline">
+            <div class="phone"><div class="screen">
+              <img class="shot-light" src="images/budget-light.jpg" alt="DekkoBook Budget tab: $873.65 spent of $12,845 budgeted, with category bars" loading="lazy">
+              <img class="shot-dark" src="images/budget-dark.jpg" alt="DekkoBook Budget tab in dark mode" loading="lazy">
+            </div></div>
+          </div>
+        </article>
+
+        <article class="tile span-3">
+          <p class="eyebrow">Bills</p>
+          <h3>A calendar of every bill, found for you.</h3>
+          <p>DekkoBook spots recurring charges by their rhythm and lays the month out: what's been seen, what's still to come, and anything that looks missed. Mark Paid fills in the purchase for you. Bills that come quarterly or yearly show their share of an average month.</p>
+          <div class="shot-inline">
+            <div class="phone"><div class="screen">
+              <img class="shot-light" src="images/bills-light.jpg" alt="DekkoBook Bills tab: November calendar with seen and expected bills" loading="lazy">
+              <img class="shot-dark" src="images/bills-dark.jpg" alt="DekkoBook Bills tab in dark mode" loading="lazy">
+            </div></div>
+          </div>
+        </article>
+
+        <article class="tile span-4">
+          <p class="eyebrow">Widgets</p>
+          <h3>Your month on the Home Screen.</h3>
+          <p>See what's left of the budget with a mark for today's place in the month, what needs attention, and what you've logged today. On a locked iPhone, amounts and payees stay hidden.</p>
+          <div class="widgets" aria-label="Example widgets">
+            <div class="widget">
+              <span class="t">Budget · November</span>
+              <div><div class="big num">$1,284</div><div class="s">left of $3,250</div></div>
+              <div class="bar"><i style="width:60%"></i><b style="left:84%"></b></div>
+            </div>
+            <div class="widget counts">
+              <span class="t">Needs attention</span>
+              <div><span>Needs review</span><span class="num">1</span></div>
+              <div><span>Not logged</span><span class="num">3</span></div>
+              <div><span>Still pending</span><span class="num">6</span></div>
+            </div>
+            <div class="control" aria-label="Log Purchase control">+</div>
+          </div>
+        </article>
+
+        <article class="tile span-2">
+          <p class="eyebrow">Face ID</p>
+          <h3>A lock of its own.</h3>
+          <p>Turn on DekkoBook's Face ID lock and the app covers itself, even in the app switcher. Siri, widgets and quick actions keep working.</p>
+        </article>
+
+        <article class="tile span-3">
+          <p class="eyebrow">Import</p>
+          <h3>Statements in, on any device.</h3>
+          <p>Use Open in DekkoBook from Mail, Files or Safari, or drop a file on the Mac. Checking statements are verified line by line against the bank's running balance, and an import that doesn't add up is refused, showing the first line that breaks.</p>
+          <div class="import-mock">
+            <div class="line"><span>Statement, Oct 8 – Nov 8</span><span class="num">58 lines</span></div>
+            <div class="line ok"><span>✓ Running balance checks out</span><span class="num">$2,912.40</span></div>
+            <div class="line skip"><span>Already on file, skipped</span><span class="num">12</span></div>
+            <div class="line"><strong>Import 46 lines</strong><span class="skip">Undo for 30 min</span></div>
+          </div>
+        </article>
+
+        <article class="tile span-3">
+          <p class="eyebrow">For the self-employed</p>
+          <h3>Business and household, one ledger.</h3>
+          <p>Mark any purchase or deposit as business, with a note on what it was for. The Business report gives a month or a year of income and expenses by category, and the net, ready for tax time. Budget totals still include it, so nothing is counted twice.</p>
+          <ul>
+            <li>Find Duplicates catches an entry logged twice or a statement imported twice.</li>
+            <li>Daily snapshots, newest 30 kept, plus an optional copy in a folder you pick.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacy">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Privacy</p>
+        <h2>Your ledger isn't our business.</h2>
+        <p class="lede">We built DekkoBook for our own household, and we didn't want our finances on anyone's servers. So there aren't any.</p>
+      </div>
+      <div class="privacy-grid">
+        <div><span class="k">Bank</span><h3>No bank login, ever</h3><p>DekkoBook never sees your bank username or password and never connects to your bank. You download statements yourself and choose what to import.</p></div>
+        <div><span class="k">Storage</span><h3>Your devices, your iCloud</h3><p>The ledger lives on your Mac and iPhone and syncs through the private iCloud database of your own Apple Account. We have no server to store it on.</p></div>
+        <div><span class="k">Tracking</span><h3>No analytics, no ads</h3><p>No trackers, no usage reports, no account to create with us. DekkoBook makes no network calls of its own.</p></div>
+        <div><span class="k">Statements</span><h3>Only the last four</h3><p>When a statement is imported, DekkoBook keeps the last four digits of the account number and drops the rest.</p></div>
+        <div><span class="k">Safety</span><h3>Local backups, built in</h3><p>Your Mac saves a complete backup of the ledger each day you open DekkoBook, after every import and before every upgrade, and keeps the last 30. Pick a folder on a USB drive or in iCloud Drive and each one is copied there too. If iCloud ever wipes a device's copy, DekkoBook saves a backup first and offers to put back anything that hadn't synced.</p></div>
+        <div><span class="k">On the go</span><h3>Hidden when locked</h3><p>Widgets and Siri hide amounts, payees and budget figures on a locked iPhone. The optional Face ID lock covers the app itself.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="devices">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Mac and iPhone</p>
+        <h2>The Mac is your desk. The iPhone is your pocket.</h2>
+        <p class="lede">One ledger on both, kept in step through iCloud. A purchase logged at the register shows up on the Mac before you get home.</p>
+      </div>
+      <div class="devices">
+        <div class="device">
+          <span class="k">Mac · macOS 14 or later</span>
+          <h3>Set it up, check it, keep it tidy.</h3>
+          <ul class="plain" style="margin:0;padding-left:1.1em;color:var(--muted);display:grid;gap:6px">
+            <li>The full register, with running balance</li>
+            <li>Reconcile, Rules and Find Duplicates</li>
+            <li>Budget, Bills and the Business report</li>
+            <li>Statement import and backups</li>
+            <li>Desktop widgets and a menu bar control</li>
+          </ul>
+        </div>
+        <div class="device">
+          <span class="k">iPhone · iOS 17 or later</span>
+          <h3>Log, glance, and settle up anywhere.</h3>
+          <ul class="plain" style="margin:0;padding-left:1.1em;color:var(--muted);display:grid;gap:6px">
+            <li>Log, Register, Budget, Bills and Settings tabs</li>
+            <li>Log Purchase with Siri and the Action button</li>
+            <li>Review pairs, add or ignore bank lines</li>
+            <li>Import PDF and CSV statements</li>
+            <li>Home Screen, Lock Screen and Control Center</li>
+          </ul>
+        </div>
+        <p class="sync-line">Synced through your private iCloud · Light and dark · Follows your system</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="watch">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Watch how</p>
+        <h2>Half a minute each.</h2>
+        <p class="lede">Short how-to videos on iPhone, with captions. Mac videos are coming.</p>
+      </div>
+      <div class="videos">
+        <figure class="video">
+          <video controls playsinline preload="none" poster="videos/01-log-a-purchase-iphone.jpg" aria-label="Log a purchase, a short how-to video">
+            <source src="videos/01-log-a-purchase-iphone.mp4" type="video/mp4">
+            <track kind="captions" src="videos/01-log-a-purchase-iphone.vtt" srclang="en" label="English">
+          </video>
+          <figcaption><strong>Log a purchase</strong>Amount, payee, Save. Its category and card fill in.</figcaption>
+        </figure>
+        <figure class="video">
+          <video controls playsinline preload="none" poster="videos/05-review-and-add-iphone.jpg" aria-label="Review a match, a short how-to video">
+            <source src="videos/05-review-and-add-iphone.mp4" type="video/mp4">
+            <track kind="captions" src="videos/05-review-and-add-iphone.vtt" srclang="en" label="English">
+          </video>
+          <figcaption><strong>Review a match</strong>Match a close pair, then add or ignore bank lines.</figcaption>
+        </figure>
+        <figure class="video">
+          <video controls playsinline preload="none" poster="videos/06-budgets-iphone.jpg" aria-label="Set your budgets, a short how-to video">
+            <source src="videos/06-budgets-iphone.mp4" type="video/mp4">
+            <track kind="captions" src="videos/06-budgets-iphone.vtt" srclang="en" label="English">
+          </video>
+          <figcaption><strong>Set your budgets</strong>Change one, or Edit Budgets for many at once.</figcaption>
+        </figure>
+        <figure class="video">
+          <video controls playsinline preload="none" poster="videos/07-bills-iphone.jpg" aria-label="Track your bills, a short how-to video">
+            <source src="videos/07-bills-iphone.mp4" type="video/mp4">
+            <track kind="captions" src="videos/07-bills-iphone.vtt" srclang="en" label="English">
+          </video>
+          <figcaption><strong>Track your bills</strong>See the month, then track a bill you want to watch.</figcaption>
+        </figure>
+        <figure class="video">
+          <video controls playsinline preload="none" poster="videos/08-change-a-row-iphone.jpg" aria-label="Change a row, a short how-to video">
+            <source src="videos/08-change-a-row-iphone.mp4" type="video/mp4">
+            <track kind="captions" src="videos/08-change-a-row-iphone.vtt" srclang="en" label="English">
+          </video>
+          <figcaption><strong>Change a row</strong>Fix a category, or unmatch a cleared row.</figcaption>
+        </figure>
+      </div>
+      <p class="videos-note">Every amount and payee in these videos is made up.</p>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2>Good to know</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>How do you say it?</summary>
+          <p>DEK-oh-book. "Dekko" is British slang for a quick look, as in "have a dekko at this." That's the idea: a quick look tells you where you stand.</p>
+        </details>
+        <details>
+          <summary>Does it work with my bank?</summary>
+          <p>If your bank lets you download transactions as a CSV file, yes. DekkoBook finds the date, description and amount columns by their names and remembers which account each layout belongs to. It also reads PDF checking statements from supported banks and checks every line against the running balance.</p>
+        </details>
+        <details>
+          <summary>Do I need a Mac?</summary>
+          <p>For now, yes. A new ledger starts on a Mac, where you set up accounts and rules. After that, the iPhone app does the day-to-day: logging, budgets, bills, review and imports.</p>
+        </details>
+        <details>
+          <summary>Can two people share one ledger?</summary>
+          <p>A shared household ledger, where two people log into one register and stay in sync, is the next big piece of work. Today, one person's ledger syncs across their own Mac and iPhone.</p>
+        </details>
+        <details>
+          <summary>Is my data backed up? What if iCloud goes down?</summary>
+          <p>Your ledger is kept on each device first, and iCloud only carries changes between them. If iCloud is down or you're offline, you can still log, import, reconcile and budget as usual, and your devices catch up with each other once iCloud is back. On top of that, the Mac keeps its last 30 backups on its own drive, ready to restore from File → Backups…, and you can have each one copied to a folder you choose, such as a USB drive, so you have a copy that doesn't depend on iCloud at all.</p>
+        </details>
+        <details>
+          <summary>Isn't logging every purchase a chore?</summary>
+          <p>It takes a few seconds, and Siri or the Action button make it faster than unlocking your phone. You don't have to be perfect, either: anything you forget arrives with the statement as Not logged, ready to add with one click.</p>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <p>Pricing will be announced with the App Store release.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap closing">
+      <p class="eyebrow">DekkoBook</p>
+      <h2>The checkbook, rebuilt for Mac and iPhone.</h2>
+      <p class="lede">Coming to the App Store.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="url(#tile)"/><path fill="url(#pg)" d="M159.92,484.00 L159.92,346.84 C159.92,288.43 159.92,259.23 169.86,227.79 C182.36,193.47 209.39,166.43 243.72,153.94 C275.15,144.00 304.36,144.00 362.77,144.00 L499.92,144.00 A12,12 0 0,1 511.92,156.00 L511.92,484.00 A12,12 0 0,1 499.92,496.00 L171.92,496.00 A12,12 0 0,1 159.92,484.00 Z"/><path fill="url(#pc)" d="M543.92,484.00 L543.92,157.10 A12,12 0 0,1 556.87,145.14 A368,368 0 0,1 894.78,483.06 A12,12 0 0,1 882.82,496.00 L555.92,496.00 A12,12 0 0,1 543.92,484.00 Z"/><path fill="url(#pt)" d="M159.92,540.00 L159.92,677.16 C159.92,735.57 159.92,764.77 169.86,796.21 C182.36,830.53 209.39,857.57 243.72,870.06 C275.15,880.00 304.36,880.00 362.77,880.00 L499.92,880.00 A12,12 0 0,0 511.92,868.00 L511.92,540.00 A12,12 0 0,0 499.92,528.00 L171.92,528.00 A12,12 0 0,0 159.92,540.00 Z"/><path fill="url(#pn)" d="M543.92,540.00 L543.92,866.90 A12,12 0 0,0 556.87,878.86 A368,368 0 0,0 894.78,540.94 A12,12 0 0,0 882.82,528.00 L555.92,528.00 A12,12 0 0,0 543.92,540.00 Z"/></svg>DekkoBook</span>
+    <span>Every name and figure on this page is an example. © 2026 DekkoBook</span>
+  </div>
+</footer>
+
+<script>
+  // Light/dark toggle: follows the system until clicked, then remembers the choice in this browser.
+  (function () {
+    var root = document.documentElement, button = document.getElementById("theme-toggle");
+    var dark = window.matchMedia("(prefers-color-scheme: dark)");
+    try { var saved = localStorage.getItem("dekko-theme"); if (saved === "light" || saved === "dark") root.dataset.theme = saved; } catch (e) {}
+    function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : dark.matches; }
+    function label() {
+      var text = isDark() ? "Switch to light mode" : "Switch to dark mode";
+      button.setAttribute("aria-label", text); button.title = text;
+    }
+    button.addEventListener("click", function () {
+      var next = isDark() ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("dekko-theme", next); } catch (e) {}
+      label();
+    });
+    dark.addEventListener("change", label);
+    label();
+  })();
+
+  // In-page links scroll without putting "#matching" in the address, so a refresh always starts at the top.
+  (function () {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (location.hash) {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+      window.scrollTo(0, 0);
+    }
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      var target = document.getElementById(link.getAttribute("href").slice(1));
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  })();
+</script>
