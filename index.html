@@ -520,6 +520,18 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
 @keyframes fill { from { width: 0; } }
 @keyframes glow-in { from { opacity: 0; transform: translateY(24px); background-color: rgba(232, 180, 76, .12); } to { opacity: 1; transform: none; } }
 @keyframes row-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+.never .nrow { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--bg); }
+.never .nrow svg { width: 22px; height: 22px; padding: 4px; border-radius: 999px; color: var(--miss); background: color-mix(in srgb, var(--miss) 14%, transparent); }
+.never .nrow b { display: block; font-weight: 550; line-height: 1.25; text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--miss) 60%, transparent); }
+.never .nrow small { display: block; font-size: .78rem; color: var(--muted); }
+.never .lockmark { color: var(--accent); }
+.pband { padding-block: 56px; background: linear-gradient(180deg, var(--tile-bottom), var(--bg)); color: var(--on-tile); border-bottom: 1px solid var(--line); }
+.pband .eyebrow { color: var(--gold); }
+.pband-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 18px; }
+.pband b { display: block; font-family: var(--f-display); font-weight: 700; font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.035em; line-height: 1; color: var(--on-tile); }
+.pband span { display: block; margin-top: 12px; color: var(--on-tile-muted); max-width: 26em; }
+@media (max-width: 860px) { .pband-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
+.hero .phone { margin-bottom: -40px; }
 </style>
 
 <header class="hero">
@@ -563,42 +575,24 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
       <div>
         <p class="no-sub"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>No subscription required</p>
         <p class="definition"><b>dekko</b> <i>/ˈdɛk.oʊ/ · noun, British slang</i> <span>a quick look.</span></p>
-        <h1>Take a quick look at your money. <em>Know it's right.</em></h1>
-        <p class="lede">DekkoBook is a check register for Mac and iPhone. Log what you spend as you go, bring in your bank statement when it arrives, and DekkoBook matches the two, tips included.</p>
+        <h1>Take a quick look at your money. <em>Nobody else can.</em></h1>
+        <p class="lede">DekkoBook is a check register for Mac and iPhone. Log what you spend, bring in your statement, and DekkoBook matches the two, tips included.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#matching">See how matching works
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
           <a class="btn btn-ghost" href="#different">Why no bank login?</a>
         </div>
-        <ul class="promises" aria-label="Privacy">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
-            <div><b>No bank login, ever</b><span>It never asks for your bank password.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M10.5 18h3"/></svg>
-            <div><b>Your devices, your iCloud</b><span>Your ledger never touches a server of ours.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6.5 9-6.5 9 6.5 9 6.5-3.5 6.5-9 6.5S3 12 3 12z"/><path d="M4 4l16 16"/></svg>
-            <div><b>No tracking</b><span>No analytics, no ads, no account with us.</span></div></li>
-        </ul>
         <a class="promises-more" href="#privacy">How DekkoBook keeps your money private
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
       </div>
 
       <div class="hero-stage">
-        <div class="match" aria-label="Example: a logged purchase matched to a bank line with a tip">
-          <div class="match-label"><span>Matching</span><span>Example</span></div>
-          <div class="mrow logged">
-            <span class="status s-pending" aria-hidden="true"></span>
-            <div><div class="who">Luigi's Trattoria</div><div class="sub">You logged · Dining · ·4021 · Nov 21</div></div>
-            <span class="amt">−$48.00</span>
-          </div>
-          <div class="mrow bank">
-            <span class="status s-bank" aria-hidden="true">?</span>
-            <div><div class="who">LUIGIS TRATTORIA 4021</div><div class="sub">Bank statement · posted Nov 23</div></div>
-            <span class="amt">−$57.60</span>
-          </div>
-          <div class="result">
-            <span class="status s-cleared" aria-hidden="true">✓</span>
-            <div>Cleared: tip of $9.60 added<small>Logged $48.00 + $9.60 tip. Your typed amount is kept.</small></div>
-          </div>
+        <div class="match never" aria-label="What DekkoBook never sees">
+          <div class="match-label"><span>DekkoBook never sees</span><span class="lockmark">Private</span></div>
+          <div class="nrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg><div><b>Your bank password</b><small>It never connects to your bank.</small></div></div>
+          <div class="nrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg><div><b>Your transactions, on our servers</b><small>We don't have any servers.</small></div></div>
+          <div class="nrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg><div><b>What you do in the app</b><small>No analytics, no ads, no account.</small></div></div>
+          <div class="result"><span class="status s-cleared" aria-hidden="true">✓</span><div>Only you, on your Mac, iPhone and iCloud</div></div>
         </div>
         <div class="phone">
           <div class="screen">
@@ -612,6 +606,17 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
 </header>
 
 <main>
+<section class="pband" aria-label="Privacy">
+  <div class="wrap">
+    <p class="eyebrow">Private by design</p>
+    <div class="pband-grid">
+      <div><b>No bank login.</b><span>DekkoBook never asks for your bank password and never connects to your bank.</span></div>
+      <div><b>No servers.</b><span>Your ledger lives on your devices and in your own iCloud. We have nowhere to keep it.</span></div>
+      <div><b>No tracking.</b><span>No analytics, no ads, no account to make with us.</span></div>
+    </div>
+  </div>
+</section>
+
   <section id="different">
     <div class="wrap">
       <div class="section-head">
