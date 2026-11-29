@@ -1,8 +1,16 @@
 <meta charset="utf-8">
+<script>
+  // Dark is the default look; a visitor who picks Light with the toggle keeps it in this browser.
+  (function () {
+    var theme = "dark";
+    try { if (localStorage.getItem("dekko-theme") === "light") theme = "light"; } catch (e) {}
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DekkoBook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="DekkoBook is a modern check register for Mac and iPhone. Log what you spend, import your statement, and let DekkoBook match the two. No bank login, no servers of ours, no analytics.">
+<meta name="description" content="DekkoBook is a modern check register for Mac and iPhone. Log what you spend, import your statement, and let DekkoBook match the two. No subscription, no bank login, no servers of ours, no analytics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..700&family=Inter:opsz,wght@14..32,400..600&family=Geist+Mono:wght@400..500&display=swap">
@@ -132,6 +140,12 @@ nav.top { position: relative; z-index: 2; display: flex; align-items: center; ju
 :root[data-theme="dark"] .theme-toggle .i-sun { opacity: 1; transform: none; }
 :root[data-theme="dark"] .theme-toggle .i-moon { opacity: 0; transform: rotate(60deg) scale(.6); }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-block: clamp(40px, 6vw, 88px) 0; }
+.no-sub {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px; padding: 7px 14px 7px 10px; border-radius: 999px;
+  background: rgba(232, 180, 76, .16); border: 1px solid rgba(232, 180, 76, .45); color: var(--gold);
+  font-size: .9rem; font-weight: 600; letter-spacing: .01em;
+}
+.no-sub svg { width: 16px; height: 16px; flex: none; }
 .definition { font-family: var(--f-mono); font-size: var(--step--1); color: var(--on-tile-muted); letter-spacing: .02em; margin-bottom: 26px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
 .definition b { color: var(--gold); font-weight: 500; }
 .definition i { font-style: normal; opacity: .8; }
@@ -145,6 +159,19 @@ nav.top { position: relative; z-index: 2; display: flex; align-items: center; ju
 .btn-ghost { color: var(--on-tile); border: 1px solid rgba(246, 239, 221, .3); }
 .btn-ghost:hover { background: rgba(246, 239, 221, .08); }
 .btn svg { width: 18px; height: 18px; }
+.promises { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.promises li {
+  display: grid; gap: 10px; align-content: start; padding: 14px 14px 16px; border-radius: 16px;
+  background: rgba(246, 239, 221, .07); border: 1px solid rgba(246, 239, 221, .16);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.promises svg { width: 22px; height: 22px; color: var(--gold); }
+.promises b { display: block; font-family: var(--f-display); font-weight: 600; font-size: 1rem; letter-spacing: -.01em; color: var(--on-tile); line-height: 1.25; }
+.promises span { display: block; margin-top: 4px; font-size: .85rem; line-height: 1.4; color: var(--on-tile-muted); }
+.promises-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: .92rem; color: var(--gold); text-decoration: none; }
+.promises-more svg { width: 16px; height: 16px; transition: transform .2s; }
+.promises-more:hover svg { transform: translateX(3px); }
+@media (max-width: 560px) { .promises { grid-template-columns: minmax(0, 1fr); } .promises li { grid-template-columns: auto minmax(0, 1fr); align-items: start; } }
 .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 40px; font-size: .92rem; color: var(--on-tile-muted); }
 .hero-facts span { display: inline-flex; align-items: center; gap: 8px; }
 .hero-facts span::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--gold); }
@@ -374,18 +401,26 @@ footer .brand { font-size: 1.05rem; color: var(--ink); }
 footer .brand svg { width: 28px; height: 28px; }
 
 /* ---------- Responsive ---------- */
-/* Watch how: the how-to videos (website/videos, made from a made-up test ledger) */
-.videos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
-.video { margin: 0; display: grid; gap: 10px; align-content: start; }
-.video video { width: 100%; aspect-ratio: 720 / 1560; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); display: block; }
-.video figcaption { font-size: var(--step--1); color: var(--muted); }
-.video figcaption strong { display: block; color: var(--ink); font-weight: 600; }
-.videos-note { margin-top: 22px; font-size: var(--step--1); color: var(--faint); }
-@media (max-width: 1020px) {
-  .videos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(200px, 42%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
-  .video { scroll-snap-align: start; }
+/* Watch how: one large player and a list of the how-to videos (website/videos, made from a made-up test ledger) */
+.watch { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; margin-top: 40px; align-items: start; }
+.watch video { width: 100%; aspect-ratio: 4 / 3; border-radius: 20px; background: #0E282E; box-shadow: var(--shadow-lg); display: block; }
+.watch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.watch-list button {
+  width: 100%; text-align: left; display: grid; gap: 2px; padding: 14px 16px; border-radius: 14px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink); font: inherit;
+  transition: border-color .2s, background-color .2s;
 }
-@media (max-width: 560px) { .videos { grid-auto-columns: 72%; } }
+.watch-list button:hover { border-color: var(--line-strong); }
+.watch-list button[aria-current="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.watch-list strong { font-weight: 600; }
+.watch-list span { font-size: var(--step--1); color: var(--muted); }
+.watch-list small { font-family: var(--f-mono); font-size: .75rem; color: var(--faint); }
+.videos-note { margin-top: 18px; font-size: var(--step--1); color: var(--faint); }
+@media (max-width: 860px) {
+  .watch { grid-template-columns: none; }
+  .watch-list { grid-auto-flow: column; grid-auto-columns: minmax(180px, 46%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+  .watch-list li { scroll-snap-align: start; }
+}
 
 @media (max-width: 1020px) {
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -526,17 +561,25 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
 
     <div class="hero-grid">
       <div>
+        <p class="no-sub"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>No subscription required</p>
         <p class="definition"><b>dekko</b> <i>/ˈdɛk.oʊ/ · noun, British slang</i> <span>a quick look.</span></p>
         <h1>Take a quick look at your money. <em>Know it's right.</em></h1>
-        <p class="lede">DekkoBook is a check register for Mac and iPhone. Log what you spend as you go, bring in your bank statement when it arrives, and DekkoBook matches the two, tips included. It never asks for your bank password, and your ledger stays on your devices and in your own iCloud.</p>
+        <p class="lede">DekkoBook is a check register for Mac and iPhone. Log what you spend as you go, bring in your bank statement when it arrives, and DekkoBook matches the two, tips included.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#matching">See how matching works
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
           <a class="btn btn-ghost" href="#different">Why no bank login?</a>
         </div>
-        <div class="hero-facts">
-          <span>Mac and iPhone</span><span>No bank login</span><span>No analytics</span><span>Syncs through your iCloud</span>
-        </div>
+        <ul class="promises" aria-label="Privacy">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+            <div><b>No bank login, ever</b><span>It never asks for your bank password.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M10.5 18h3"/></svg>
+            <div><b>Your devices, your iCloud</b><span>Your ledger never touches a server of ours.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6.5 9-6.5 9 6.5 9 6.5-3.5 6.5-9 6.5S3 12 3 12z"/><path d="M4 4l16 16"/></svg>
+            <div><b>No tracking</b><span>No analytics, no ads, no account with us.</span></div></li>
+        </ul>
+        <a class="promises-more" href="#privacy">How DekkoBook keeps your money private
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
       </div>
 
       <div class="hero-stage">
@@ -585,6 +628,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
             <div><dt>Where your data lives</dt><dd>On the company's servers, under their account, with their privacy policy.</dd></div>
             <div><dt>What you see</dt><dd>Transactions a day or more after they post, guessed into categories.</dd></div>
             <div><dt>When it breaks</dt><dd>Connections drop. You re-link, re-verify, and wonder what was missed.</dd></div>
+            <div><dt>What it costs</dt><dd>A monthly or yearly subscription, for as long as you want to see your own money.</dd></div>
           </dl>
         </div>
         <div class="us">
@@ -594,6 +638,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
             <div><dt>Where your data lives</dt><dd>On your Mac and iPhone, synced through your own private iCloud. We run no servers.</dd></div>
             <div><dt>What you see</dt><dd>A purchase the moment you log it, and your budget with it, days before the bank posts it.</dd></div>
             <div><dt>When it breaks</dt><dd>It doesn't depend on a connection to your bank, so there's nothing to break.</dd></div>
+            <div><dt>What it costs</dt><dd>No subscription required. Your ledger is yours, with no renewal date hanging over it.</dd></div>
           </dl>
         </div>
       </div>
@@ -727,7 +772,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
       <div class="rules-strip">
         <div><h4>Nothing slips through</h4><p>A bank line with no entry shows in the register as Not logged, so the register is always complete. Add it, Ignore it, or Add All.</p></div>
         <div><h4>Your rules, in your words</h4><p>Merchant rules turn "SQ *CEDAR COFFEE 0412" into Cedar Coffee, in Coffee &amp; Treats. Change a category once and DekkoBook offers to always do it.</p></div>
-        <div><h4>Undo is always there</h4><p>Unmatch puts back the amount you typed and remembers the pair was wrong, so it won't be suggested again.</p></div>
+        <div><h4>Wrong match? Unmatch it.</h4><p>Unmatch puts back the amount you typed and remembers the pair was wrong, so it won't be suggested again.</p></div>
       </div>
     </div>
   </section>
@@ -736,7 +781,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Everyday</p>
-        <h2>Built for the moment you pay, and the evening you check.</h2>
+        <h2>Built for the checkout line and the couch.</h2>
       </div>
 
       <div class="bento">
@@ -863,7 +908,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Mac and iPhone</p>
-        <h2>The Mac is your desk. The iPhone is your pocket.</h2>
+        <h2>Set it up on the Mac. Keep up on the iPhone.</h2>
         <p class="lede">One ledger on both, kept in step through iCloud. A purchase logged at the register shows up on the Mac before you get home.</p>
       </div>
       <div class="devices">
@@ -899,44 +944,20 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
       <div class="section-head">
         <p class="eyebrow">Watch how</p>
         <h2>Half a minute each.</h2>
-        <p class="lede">Short how-to videos on iPhone, with captions. Mac videos are coming.</p>
+        <p class="lede">Short how-to videos on iPhone, with captions. Pick one to play it. Mac videos are coming.</p>
       </div>
-      <div class="videos">
-        <figure class="video">
-          <video controls playsinline preload="none" poster="videos/01-log-a-purchase-iphone.jpg" aria-label="Log a purchase, a short how-to video">
-            <source src="videos/01-log-a-purchase-iphone.mp4" type="video/mp4">
-            <track kind="captions" src="videos/01-log-a-purchase-iphone.vtt" srclang="en" label="English">
-          </video>
-          <figcaption><strong>Log a purchase</strong>Amount, payee, Save. Its category and card fill in.</figcaption>
-        </figure>
-        <figure class="video">
-          <video controls playsinline preload="none" poster="videos/05-review-and-add-iphone.jpg" aria-label="Review a match, a short how-to video">
-            <source src="videos/05-review-and-add-iphone.mp4" type="video/mp4">
-            <track kind="captions" src="videos/05-review-and-add-iphone.vtt" srclang="en" label="English">
-          </video>
-          <figcaption><strong>Review a match</strong>Match a close pair, then add or ignore bank lines.</figcaption>
-        </figure>
-        <figure class="video">
-          <video controls playsinline preload="none" poster="videos/06-budgets-iphone.jpg" aria-label="Set your budgets, a short how-to video">
-            <source src="videos/06-budgets-iphone.mp4" type="video/mp4">
-            <track kind="captions" src="videos/06-budgets-iphone.vtt" srclang="en" label="English">
-          </video>
-          <figcaption><strong>Set your budgets</strong>Change one, or Edit Budgets for many at once.</figcaption>
-        </figure>
-        <figure class="video">
-          <video controls playsinline preload="none" poster="videos/07-bills-iphone.jpg" aria-label="Track your bills, a short how-to video">
-            <source src="videos/07-bills-iphone.mp4" type="video/mp4">
-            <track kind="captions" src="videos/07-bills-iphone.vtt" srclang="en" label="English">
-          </video>
-          <figcaption><strong>Track your bills</strong>See the month, then track a bill you want to watch.</figcaption>
-        </figure>
-        <figure class="video">
-          <video controls playsinline preload="none" poster="videos/08-change-a-row-iphone.jpg" aria-label="Change a row, a short how-to video">
-            <source src="videos/08-change-a-row-iphone.mp4" type="video/mp4">
-            <track kind="captions" src="videos/08-change-a-row-iphone.vtt" srclang="en" label="English">
-          </video>
-          <figcaption><strong>Change a row</strong>Fix a category, or unmatch a cleared row.</figcaption>
-        </figure>
+      <div class="watch">
+        <video id="watch-player" controls playsinline preload="none" poster="videos/01-log-a-purchase-iphone.jpg" aria-label="How-to video: Log a purchase">
+          <source src="videos/01-log-a-purchase-iphone.mp4" type="video/mp4">
+          <track kind="captions" src="videos/01-log-a-purchase-iphone.vtt" srclang="en" label="English">
+        </video>
+        <ul class="watch-list" aria-label="How-to videos">
+          <li><button type="button" data-video="01-log-a-purchase-iphone" aria-current="true"><strong>Log a purchase</strong><span>Amount, payee, Save.</span><small>iPhone · 0:26</small></button></li>
+          <li><button type="button" data-video="05-review-and-add-iphone"><strong>Review a match</strong><span>Match a pair, add or ignore bank lines.</span><small>iPhone · 0:25</small></button></li>
+          <li><button type="button" data-video="06-budgets-iphone"><strong>Set your budgets</strong><span>Change one, or many at once.</span><small>iPhone · 0:36</small></button></li>
+          <li><button type="button" data-video="07-bills-iphone"><strong>Track your bills</strong><span>See the month, track a bill.</span><small>iPhone · 0:26</small></button></li>
+          <li><button type="button" data-video="08-change-a-row-iphone"><strong>Change a row</strong><span>Fix a category, or unmatch.</span><small>iPhone · 0:32</small></button></li>
+        </ul>
       </div>
       <p class="videos-note">Every amount and payee in these videos is made up.</p>
     </div>
@@ -951,7 +972,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
       <div class="faq">
         <details open>
           <summary>How do you say it?</summary>
-          <p>DEK-oh-book. "Dekko" is British slang for a quick look, as in "have a dekko at this." That's the idea: a quick look tells you where you stand.</p>
+          <p>DEK-oh-book. "Dekko" is British slang for a quick look, as in "have a dekko at this." That's the idea: take a quick look, and know it's right.</p>
         </details>
         <details>
           <summary>Does it work with my bank?</summary>
@@ -975,7 +996,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
         </details>
         <details>
           <summary>What does it cost?</summary>
-          <p>Pricing will be announced with the App Store release.</p>
+          <p>No subscription required. The price will be announced with the App Store release.</p>
         </details>
       </div>
     </div>
@@ -1016,6 +1037,26 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
     });
     dark.addEventListener("change", label);
     label();
+  })();
+
+  // Watch how: the list picks which video the one player shows.
+  (function () {
+    var player = document.getElementById("watch-player");
+    if (!player) return;
+    document.querySelectorAll(".watch-list button").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var name = button.dataset.video;
+        document.querySelectorAll(".watch-list button").forEach(function (b) { b.removeAttribute("aria-current"); });
+        button.setAttribute("aria-current", "true");
+        player.pause();
+        player.poster = "videos/" + name + ".jpg";
+        player.querySelector("source").src = "videos/" + name + ".mp4";
+        player.querySelector("track").src = "videos/" + name + ".vtt";
+        player.setAttribute("aria-label", "How-to video: " + button.querySelector("strong").textContent);
+        player.load();
+        player.play().catch(function () {});
+      });
+    });
   })();
 
   // In-page links scroll without putting "#matching" in the address, so a refresh always starts at the top.
