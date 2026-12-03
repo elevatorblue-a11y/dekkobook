@@ -545,6 +545,24 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
 .tablet .screen { width: 100%; height: 100%; border-radius: 19px; overflow: hidden; background: #000; }
 .tablet img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .tablet.flat { box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-lg); }
+
+/* Receipt mock */
+.receipt-mock { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.1fr); gap: 14px; align-items: center; margin-top: auto; }
+.receipt-mock .paper { background: #FCF8EC; color: #2A2A2A; font-family: var(--f-mono); font-size: .72rem; line-height: 1.5; padding: 14px 14px 18px; border-radius: 4px; display: grid; gap: 1px; transform: rotate(-2deg);
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 92% 100%, 84% 96%, 76% 100%, 68% 96%, 60% 100%, 52% 96%, 44% 100%, 36% 96%, 28% 100%, 20% 96%, 12% 100%, 4% 96%, 0 100%); }
+.receipt-mock .paper b { font-weight: 500; letter-spacing: .06em; text-align: center; }
+.receipt-mock .paper > span:nth-of-type(1) { text-align: center; color: #6b6b6b; }
+.receipt-mock .paper .dash { border-top: 1px dashed #b9b2a0; margin: 4px 0; }
+.receipt-mock .paper .ln { display: flex; justify-content: space-between; }
+.receipt-mock .paper .ln i { font-style: normal; }
+.receipt-mock .paper .hand i:last-child { font-family: "Bradley Hand", "Segoe Print", cursive; color: #2F5BB0; font-size: .85rem; }
+.receipt-mock .paper .tot { font-weight: 600; border-top: 1px solid #d8d1bd; padding-top: 2px; }
+.receipt-mock .arrow { color: var(--accent); font-size: 1.4rem; }
+.receipt-mock .form { display: grid; gap: 6px; }
+.receipt-mock .form div { background: var(--bg); border-radius: 10px; padding: 7px 11px; display: grid; }
+.receipt-mock .form small { font-size: .66rem; color: var(--faint); font-family: var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
+.receipt-mock .form b { font-weight: 550; font-size: .92rem; }
+@media (max-width: 560px) { .receipt-mock { grid-template-columns: minmax(0, 1fr); } .receipt-mock .arrow { transform: rotate(90deg); justify-self: center; } .receipt-mock .paper { max-width: 230px; justify-self: center; width: 100%; } }
 /* Hero, third pass: headline on the left, the iPad and iPhone large on the right, bleeding off the edge. */
 .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding-bottom: clamp(56px, 7vw, 104px); }
 .hero-devices { position: relative; padding: 0 0 9% 14%; }
@@ -724,8 +742,8 @@ p.device-tag + .mac { margin-top: 14px; }
       <div class="steps">
         <div class="step">
           <h3>Log it</h3>
-          <p>Type the amount and the payee. DekkoBook fills in that payee's usual category and card. On iPhone, ask Siri or press the Action button.</p>
-          <p class="meta">⌘N on Mac · Log tab · Siri</p>
+          <p>Type the amount and the payee. DekkoBook fills in that payee's usual category and card. On iPhone, ask Siri, press the Action button, or scan the receipt.</p>
+          <p class="meta">⌘N on Mac · Log tab · Siri · Receipt</p>
         </div>
         <div class="step">
           <h3>Bring in the statement</h3>
@@ -933,6 +951,44 @@ p.device-tag + .mac { margin-top: 14px; }
           </div>
         </article>
 
+        <article class="tile span-3">
+          <p class="eyebrow">Receipts · iPhone</p>
+          <h3>Scan the receipt, skip the typing.</h3>
+          <p>Tap Scan Receipt on the Log tab, or pick a photo of one. DekkoBook reads the payee, the total (with any tip you wrote in), the date and the card's last four, and fills in the form for you to check and save. It reads the receipt on your iPhone: nothing is sent anywhere, and the picture isn't kept.</p>
+          <div class="receipt-mock" aria-label="Illustration: a receipt read into the Log form">
+            <div class="paper" aria-hidden="true">
+              <b>CEDAR COFFEE</b>
+              <span>12/02/2026 8:14 AM</span>
+              <span class="dash"></span>
+              <span class="ln"><i>Oat latte</i><i>5.25</i></span>
+              <span class="ln"><i>Scone</i><i>3.50</i></span>
+              <span class="ln"><i>Subtotal</i><i>8.75</i></span>
+              <span class="ln hand"><i>Tip</i><i>1.75</i></span>
+              <span class="ln tot"><i>Total</i><i>10.50</i></span>
+              <span>CARD ···· 4021</span>
+            </div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="form">
+              <div><small>Amount</small><b class="num">−$10.50</b></div>
+              <div><small>Payee</small><b>Cedar Coffee</b></div>
+              <div><small>Date</small><b>Dec 2</b></div>
+              <div><small>Paid with</small><b>Debit ·4021</b></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile span-3">
+          <p class="eyebrow">Import</p>
+          <h3>Statements in, on any device.</h3>
+          <p>Use Open in DekkoBook from Mail, Files or Safari on iPhone and iPad, or drop a file on the Mac. Checking statements are verified line by line against the bank's running balance, and an import that doesn't add up is refused, showing the first line that breaks.</p>
+          <div class="import-mock">
+            <div class="line"><span>Statement, Oct 8 – Nov 8</span><span class="num">58 lines</span></div>
+            <div class="line ok"><span>✓ Running balance checks out</span><span class="num">$2,912.40</span></div>
+            <div class="line skip"><span>Already on file, skipped</span><span class="num">12</span></div>
+            <div class="line"><strong>Import 46 lines</strong><span class="skip">Undo for 30 min</span></div>
+          </div>
+        </article>
+
         <article class="tile span-4">
           <p class="eyebrow">Widgets</p>
           <h3>Your month on the Home Screen.</h3>
@@ -959,19 +1015,7 @@ p.device-tag + .mac { margin-top: 14px; }
           <p>Turn on DekkoBook's Face ID lock and the app covers itself, even in the app switcher. Siri, widgets and quick actions keep working.</p>
         </article>
 
-        <article class="tile span-3">
-          <p class="eyebrow">Import</p>
-          <h3>Statements in, on any device.</h3>
-          <p>Use Open in DekkoBook from Mail, Files or Safari on iPhone and iPad, or drop a file on the Mac. Checking statements are verified line by line against the bank's running balance, and an import that doesn't add up is refused, showing the first line that breaks.</p>
-          <div class="import-mock">
-            <div class="line"><span>Statement, Oct 8 – Nov 8</span><span class="num">58 lines</span></div>
-            <div class="line ok"><span>✓ Running balance checks out</span><span class="num">$2,912.40</span></div>
-            <div class="line skip"><span>Already on file, skipped</span><span class="num">12</span></div>
-            <div class="line"><strong>Import 46 lines</strong><span class="skip">Undo for 30 min</span></div>
-          </div>
-        </article>
-
-        <article class="tile span-3">
+        <article class="tile span-6">
           <p class="eyebrow">For the self-employed</p>
           <h3>Business and household, one ledger.</h3>
           <p>Mark any purchase or deposit as business, with a note on what it was for. The Business report gives a month or a year of income and expenses by category, and the net, ready for tax time. Budget totals still include it, so nothing is counted twice.</p>
@@ -1062,6 +1106,7 @@ p.device-tag + .mac { margin-top: 14px; }
           <ul class="plain">
             <li>Log, Register, Budget, Bills and Settings tabs</li>
             <li>Log Purchase with Siri and the Action button</li>
+            <li>Scan a receipt to fill in a purchase</li>
             <li>Review pairs, add or ignore bank lines</li>
             <li>Import PDF and CSV statements</li>
             <li>Home Screen, Lock Screen and Control Center</li>
