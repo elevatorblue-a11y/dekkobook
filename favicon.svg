@@ -1,0 +1,14 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">
+          <defs>
+            <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A8C97"/><stop offset="1" stop-color="#123E48"/></linearGradient>
+            <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5C866"/><stop offset="1" stop-color="#E2A944"/></linearGradient>
+            <linearGradient id="pc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCF8EC"/><stop offset="1" stop-color="#EDE3CB"/></linearGradient>
+            <linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DD8763"/><stop offset="1" stop-color="#BF6747"/></linearGradient>
+            <linearGradient id="pn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B9C77"/><stop offset="1" stop-color="#28805E"/></linearGradient>
+          </defs>
+          <rect width="1024" height="1024" rx="230" fill="url(#tile)"/>
+          <path fill="url(#pg)" d="M159.92,484.00 L159.92,346.84 C159.92,288.43 159.92,259.23 169.86,227.79 C182.36,193.47 209.39,166.43 243.72,153.94 C275.15,144.00 304.36,144.00 362.77,144.00 L499.92,144.00 A12,12 0 0,1 511.92,156.00 L511.92,484.00 A12,12 0 0,1 499.92,496.00 L171.92,496.00 A12,12 0 0,1 159.92,484.00 Z"/>
+          <path fill="url(#pc)" d="M543.92,484.00 L543.92,157.10 A12,12 0 0,1 556.87,145.14 A368,368 0 0,1 894.78,483.06 A12,12 0 0,1 882.82,496.00 L555.92,496.00 A12,12 0 0,1 543.92,484.00 Z"/>
+          <path fill="url(#pt)" d="M159.92,540.00 L159.92,677.16 C159.92,735.57 159.92,764.77 169.86,796.21 C182.36,830.53 209.39,857.57 243.72,870.06 C275.15,880.00 304.36,880.00 362.77,880.00 L499.92,880.00 A12,12 0 0,0 511.92,868.00 L511.92,540.00 A12,12 0 0,0 499.92,528.00 L171.92,528.00 A12,12 0 0,0 159.92,540.00 Z"/>
+          <path fill="url(#pn)" d="M543.92,540.00 L543.92,866.90 A12,12 0 0,0 556.87,878.86 A368,368 0 0,0 894.78,540.94 A12,12 0 0,0 882.82,528.00 L555.92,528.00 A12,12 0 0,0 543.92,540.00 Z"/>
+        </svg>

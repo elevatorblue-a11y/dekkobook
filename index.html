@@ -10,6 +10,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DekkoBook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#123E48">
 <meta name="description" content="DekkoBook is a modern check register for Mac, iPad and iPhone. Log what you spend, import your statement, and let DekkoBook match the two. No subscription, no bank login, no servers of ours, no analytics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,7 +111,7 @@ section { padding-block: clamp(72px, 9vw, 128px); }
   margin-top: calc(-1 * env(safe-area-inset-top, 0px));
   padding-top: env(safe-area-inset-top, 0px);
 }
-.hero::after { /* fine register ruling */
+.hero::after { display: none; /* the fine register ruling, retired 2026-12-02 */
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
   background: repeating-linear-gradient(180deg, transparent 0 39px, rgba(246, 239, 221, .05) 39px 40px);
   mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
@@ -150,7 +154,7 @@ nav.top { position: relative; z-index: 2; display: flex; align-items: center; ju
 .definition b { color: var(--gold); font-weight: 500; }
 .definition i { font-style: normal; opacity: .8; }
 .hero h1 { font-size: var(--step-4); letter-spacing: -.035em; line-height: .98; }
-.hero h1 em { font-style: normal; color: var(--gold); }
+.hero h1 em { font-style: normal; color: var(--gold); display: block; }
 .hero .lede { color: var(--on-tile-muted); margin-top: 26px; max-width: 34em; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; align-items: center; }
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 14px; font-weight: 500; font-size: 1rem; text-decoration: none; transition: transform .2s, background .2s; }
@@ -455,7 +459,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
   @media (prefers-reduced-motion: no-preference) {
     /* Hero: the text drifts up and dims, the phone rises and straightens, the match card floats faster. */
     .hero-grid > div:first-child { animation: hero-text linear both; animation-timeline: scroll(root); animation-range: 0px 640px; }
-    .hero-devices { animation: hero-rise linear both; animation-timeline: scroll(root); animation-range: 0px 700px; }
+    .hero-devices .tablet { animation: hero-rise linear both; animation-timeline: scroll(root); animation-range: 0px 700px; }
     .hero-devices .phone { animation: hero-phone linear both; animation-timeline: scroll(root); animation-range: 0px 700px; }
 
     /* Section headings rise into place. */
@@ -509,8 +513,8 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
   }
 }
 @keyframes hero-text { to { transform: translateY(-48px); opacity: .35; } }
-@keyframes hero-rise { to { transform: translateY(-60px); } }
-@keyframes hero-phone { to { transform: translateY(-50px); } }
+@keyframes hero-rise { to { transform: translateY(-30px); } }
+@keyframes hero-phone { to { transform: translateY(-80px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes card-in { from { opacity: 0; transform: translateY(56px) scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes tilt-up { from { opacity: .3; transform: perspective(1600px) rotateX(22deg) scale(.9) translateY(40px); } to { opacity: 1; transform: perspective(1600px) rotateX(0) scale(1); } }
@@ -541,20 +545,16 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
 .tablet .screen { width: 100%; height: 100%; border-radius: 19px; overflow: hidden; background: #000; }
 .tablet img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .tablet.flat { box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-lg); }
-/* Hero, second pass: headline beside the privacy card, then the iPad rising from the bottom of the tile, the iPhone on its corner. */
-.hero-grid { align-items: center; padding-bottom: 0; }
-.hero-side { display: flex; justify-content: flex-end; }
-.hero .match { position: relative; left: auto; top: auto; width: min(380px, 100%); }
-.hero-devices { position: relative; max-width: 980px; margin: clamp(48px, 6vw, 80px) auto 0; height: clamp(260px, 44vw, 520px); }
-.hero-devices .tablet { width: 88%; margin: 0; }
-.hero-devices .phone { position: absolute; right: 0; top: 18%; width: 22%; aspect-ratio: 1320 / 2868; border-radius: 40px; padding: 7px; z-index: 2; margin: 0; transform: none; }
+/* Hero, third pass: headline on the left, the iPad and iPhone large on the right, bleeding off the edge. */
+.hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding-bottom: clamp(56px, 7vw, 104px); }
+.hero-devices { position: relative; padding: 0 0 9% 14%; }
+.hero-devices .tablet { width: 128%; margin: 0; }
+.hero-devices .phone { position: absolute; left: 0; bottom: 0; width: 27%; aspect-ratio: 1320 / 2868; border-radius: 40px; padding: 7px; z-index: 2; margin: 0; transform: none; }
 .hero-devices .phone .screen { border-radius: 33px; }
-.hero-devices { -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
 @media (max-width: 860px) {
-  .hero-side { justify-content: flex-start; }
-  .hero-devices { height: auto; padding-bottom: 28px; margin-top: 40px; animation: none !important; -webkit-mask-image: none; mask-image: none; }
-  .hero-devices .phone { animation: none !important; }
-  .hero .match { width: 100%; max-width: 460px; margin: 8px 0 0; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-devices { padding: 0 0 12% 10%; margin-top: 16px; }
+  .hero-devices .tablet { width: 112%; }
   .hero-devices .phone { border-radius: 26px; padding: 5px; }
   .hero-devices .phone .screen { border-radius: 21px; }
 }
@@ -650,18 +650,7 @@ p.device-tag + .mac { margin-top: 14px; }
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
       </div>
 
-      <div class="hero-side">
-        <div class="match never" aria-label="What DekkoBook never sees">
-          <div class="match-label"><span>DekkoBook never sees</span><span class="lockmark">Private</span></div>
-          <div class="nrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg><div><b>Your bank password</b><small>It never connects to your bank.</small></div></div>
-          <div class="nrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg><div><b>Your transactions, on our servers</b><small>We don't have any servers.</small></div></div>
-          <div class="nrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg><div><b>What you do in the app</b><small>No analytics, no ads, no account.</small></div></div>
-          <div class="result"><span class="status s-cleared" aria-hidden="true">✓</span><div>Only you, on your own devices and iCloud</div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-devices">
+      <div class="hero-devices">
         <div class="tablet">
           <div class="screen">
             <img class="shot-light" src="images/ipad-register-light.jpg" alt="DekkoBook on iPad: the register, with Date, Payee, Category, Status, Payment, Deposit and Balance columns">
@@ -674,6 +663,7 @@ p.device-tag + .mac { margin-top: 14px; }
             <img class="shot-dark" src="images/bills-dark.jpg" alt="DekkoBook on iPhone in dark mode: the Bills tab for November">
           </div>
         </div>
+      </div>
     </div>
   </div>
 </header>
