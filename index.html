@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DekkoBook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="DekkoBook is a modern check register for Mac and iPhone. Log what you spend, import your statement, and let DekkoBook match the two. No subscription, no bank login, no servers of ours, no analytics.">
+<meta name="description" content="DekkoBook is a modern check register for Mac, iPad and iPhone. Log what you spend, import your statement, and let DekkoBook match the two. No subscription, no bank login, no servers of ours, no analytics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..700&family=Inter:opsz,wght@14..32,400..600&family=Geist+Mono:wght@400..500&display=swap">
@@ -115,7 +115,7 @@ section { padding-block: clamp(72px, 9vw, 128px); }
 nav.top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--f-display); font-weight: 600; font-size: 1.3rem; letter-spacing: -.02em; }
 .brand svg { width: 38px; height: 38px; flex: none; }
-.nav-links { display: flex; gap: 28px; font-size: .95rem; }
+.nav-links { display: flex; gap: 24px; font-size: .95rem; white-space: nowrap; }
 .nav-links a { text-decoration: none; color: var(--on-tile-muted); transition: color .2s; }
 .nav-links a:hover { color: var(--on-tile); }
 .pill {
@@ -428,6 +428,7 @@ footer .brand svg { width: 28px; height: 28px; }
   .tile.split { grid-template-columns: minmax(0, 1fr); }
   .rules-strip { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 1100px) { .nav-links { display: none; } }
 @media (max-width: 860px) {
   .nav-links { display: none; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
@@ -531,7 +532,66 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
 .pband b { display: block; font-family: var(--f-display); font-weight: 700; font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.035em; line-height: 1; color: var(--on-tile); }
 .pband span { display: block; margin-top: 12px; color: var(--on-tile-muted); max-width: 26em; }
 @media (max-width: 860px) { .pband-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
-.hero .phone { margin-bottom: -40px; }
+
+/* ---------- iPad frames ---------- */
+.tablet {
+  position: relative; width: 100%; aspect-ratio: 2652 / 1944; border-radius: 30px; padding: 12px; background: #0b1416;
+  box-shadow: 0 0 0 1.5px rgba(246, 239, 221, .14), var(--shadow-lg);
+}
+.tablet .screen { width: 100%; height: 100%; border-radius: 19px; overflow: hidden; background: #000; }
+.tablet img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.tablet.flat { box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-lg); }
+.hero-stage { display: block; min-height: 600px; padding-top: 20px; }
+.hero .tablet { width: 104%; margin-left: 4%; transform: rotate(1.5deg); }
+.hero .phone { position: absolute; right: -4%; bottom: -40px; width: min(210px, 34%); border-radius: 38px; padding: 7px; z-index: 2; margin: 0; }
+.hero .phone .screen { border-radius: 32px; }
+.hero .match { top: auto; bottom: -10px; left: -10%; width: min(310px, 62%); }
+.device-tag { display: inline-flex; align-items: center; gap: 10px; margin-top: clamp(40px, 5vw, 64px); font-size: .92rem; color: var(--muted); }
+.device-tag span { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+p.device-tag + .mac { margin-top: 14px; }
+.wide-shot { margin: clamp(40px, 5vw, 64px) 0 0; display: grid; gap: 16px; }
+.wide-shot figcaption { color: var(--muted); font-size: .95rem; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.wide-shot figcaption .device-tag { margin: 0; }
+.tile.wide { gap: 26px; }
+.wide-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(18px, 4vw, 56px); align-items: end; }
+.wide-text > div { display: grid; gap: 14px; }
+.shot-inline .tablet { width: 100%; }
+.tile.span-2 { padding-bottom: 0; }
+.tile.span-2 .shot-inline .phone { width: min(230px, 100%); margin-bottom: -190px; }
+@media (max-width: 1020px) { .tile.span-2 .shot-inline .phone { margin-bottom: -260px; } }
+.devices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.device-art { height: 230px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; margin: -6px -6px 6px; padding: 6px 6px 0; }
+.device-art .tablet { width: 100%; }
+.device-art .phone.small { width: 150px; border-radius: 30px; padding: 6px; margin-bottom: -130px; box-shadow: 0 0 0 1px var(--line-strong), var(--shadow); }
+.device-art .phone.small .screen { border-radius: 25px; }
+.device ul.plain { margin: 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 6px; }
+.mac-mini { flex-direction: column; align-items: stretch; justify-content: flex-start; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); padding: 0; margin: 0 0 6px; height: 230px; box-shadow: var(--shadow); }
+.mac-mini .mac-bar { padding: 9px 12px; }
+.mac-mini .mac-bar i { width: 9px; height: 9px; }
+.mini-body { flex: 1; display: grid; grid-template-columns: 38% minmax(0, 1fr); }
+.mini-side { display: grid; align-content: start; gap: 2px; padding: 10px 8px; background: var(--bg); border-right: 1px solid var(--line); font-size: .74rem; color: var(--muted); }
+.mini-side span { padding: 4px 8px; border-radius: 6px; }
+.mini-side .on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.mini-rows { display: grid; align-content: start; gap: 0; padding: 10px 12px; }
+.mini-rows span { height: 27px; border-bottom: 1px solid var(--line); position: relative; }
+.mini-rows span::before { content: ""; position: absolute; left: 0; top: 10px; width: 55%; height: 7px; border-radius: 4px; background: var(--line-strong); }
+.mini-rows span::after { content: ""; position: absolute; right: 0; top: 10px; width: 18%; height: 7px; border-radius: 4px; background: var(--line-strong); }
+.mini-rows span.g::after { background: var(--accent); opacity: .6; }
+@media (max-width: 1020px) { .devices { grid-template-columns: minmax(0, 1fr); } .device-art { height: auto; max-height: 300px; } .device-art .tablet { max-width: 420px; } .mac-mini { max-width: 420px; width: 100%; align-self: center; } .wide-text { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  .hero-stage { padding-top: 24px; }
+  .hero-stage { min-height: 0; padding-bottom: 300px; }
+  .hero .match { left: 0; bottom: 0; }
+  .hero .tablet { width: 100%; margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .hero-stage { display: flex; padding-bottom: 40px; }
+  .hero .match { position: relative; width: 100%; left: auto; bottom: auto; margin-bottom: 24px; }
+  .hero .tablet { margin-top: 0; transform: none; }
+  .hero .phone { right: -2%; bottom: -30px; width: 30%; border-radius: 22px; padding: 4px; }
+  .hero .phone .screen { border-radius: 18px; }
+  .hero-stage { padding-bottom: 40px; }
+}
 </style>
 
 <header class="hero">
@@ -558,6 +618,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
         <a href="#different">Why it's different</a>
         <a href="#matching">Matching</a>
         <a href="#features">Features</a>
+        <a href="#devices">Devices</a>
         <a href="#watch">Videos</a>
         <a href="#privacy">Privacy</a>
         <a href="#faq">FAQ</a>
@@ -576,7 +637,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
         <p class="no-sub"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>No subscription required</p>
         <p class="definition"><b>dekko</b> <i>/ˈdɛk.oʊ/ · noun, British slang</i> <span>a quick look.</span></p>
         <h1>Take a quick look at your money. <em>Nobody else can.</em></h1>
-        <p class="lede">DekkoBook is a check register for Mac and iPhone. Log what you spend, bring in your statement, and DekkoBook matches the two, tips included.</p>
+        <p class="lede">DekkoBook is a check register for Mac, iPad and iPhone. Log what you spend, bring in your statement, and DekkoBook matches the two, tips included.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#matching">See how matching works
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
@@ -592,7 +653,13 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
           <div class="nrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg><div><b>Your bank password</b><small>It never connects to your bank.</small></div></div>
           <div class="nrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg><div><b>Your transactions, on our servers</b><small>We don't have any servers.</small></div></div>
           <div class="nrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg><div><b>What you do in the app</b><small>No analytics, no ads, no account.</small></div></div>
-          <div class="result"><span class="status s-cleared" aria-hidden="true">✓</span><div>Only you, on your Mac, iPhone and iCloud</div></div>
+          <div class="result"><span class="status s-cleared" aria-hidden="true">✓</span><div>Only you, on your own devices and iCloud</div></div>
+        </div>
+        <div class="tablet">
+          <div class="screen">
+            <img class="shot-light" src="images/ipad-register-light.jpg" alt="DekkoBook on iPad: the register, with Date, Payee, Category, Status, Payment, Deposit and Balance columns">
+            <img class="shot-dark" src="images/ipad-register-dark.jpg" alt="DekkoBook on iPad in dark mode: the register">
+          </div>
         </div>
         <div class="phone">
           <div class="screen">
@@ -640,7 +707,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
           <div><p class="tag">DekkoBook</p><h3>What you meant to spend, checked against what you were charged</h3></div>
           <dl>
             <div><dt>Signing in</dt><dd>There's nothing to sign in to. Statements come in as files you download from your bank.</dd></div>
-            <div><dt>Where your data lives</dt><dd>On your Mac and iPhone, synced through your own private iCloud. We run no servers.</dd></div>
+            <div><dt>Where your data lives</dt><dd>On your Mac, iPad and iPhone, synced through your own private iCloud. We run no servers.</dd></div>
             <div><dt>What you see</dt><dd>A purchase the moment you log it, and your budget with it, days before the bank posts it.</dd></div>
             <div><dt>When it breaks</dt><dd>It doesn't depend on a connection to your bank, so there's nothing to break.</dd></div>
             <div><dt>What it costs</dt><dd>No subscription required. Your ledger is yours, with no renewal date hanging over it.</dd></div>
@@ -666,7 +733,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
         </div>
         <div class="step">
           <h3>Bring in the statement</h3>
-          <p>Drop in a PDF statement or a CSV download, on Mac or iPhone. You see every line and the totals before anything is saved, and lines already on file are skipped.</p>
+          <p>Drop in a PDF statement or a CSV download, on Mac, iPad or iPhone. You see every line and the totals before anything is saved, and lines already on file are skipped.</p>
           <p class="meta">PDF · CSV · Open in DekkoBook</p>
         </div>
         <div class="step">
@@ -681,6 +748,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
         </div>
       </div>
 
+      <p class="device-tag"><span>Mac</span> The register, with every account in the sidebar</p>
       <div class="mac" role="img" aria-label="Illustration of the DekkoBook register on Mac with example entries">
         <div class="mac-bar"><i></i><i></i><i></i><span>DekkoBook — Register</span></div>
         <div class="mac-body">
@@ -690,6 +758,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
             <div>Reconcile <em>3</em></div>
             <div>Budget <em>⌘3</em></div>
             <div>Bills <em>2</em></div>
+            <div>Reports</div>
             <b>Accounts</b>
             <div>Everyday Checking</div>
             <div>Cash</div>
@@ -779,6 +848,16 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
         <div><h4>Your rules, in your words</h4><p>Merchant rules turn "SQ *CEDAR COFFEE 0412" into Cedar Coffee, in Coffee &amp; Treats. Change a category once and DekkoBook offers to always do it.</p></div>
         <div><h4>Wrong match? Unmatch it.</h4><p>Unmatch puts back the amount you typed and remembers the pair was wrong, so it won't be suggested again.</p></div>
       </div>
+
+      <figure class="wide-shot">
+        <div class="tablet flat">
+          <div class="screen">
+            <img class="shot-light" src="images/ipad-reconcile-light.jpg" alt="Reconcile on iPad: Matched 4, Needs review 1, Not logged 10, Still pending 5, with a pair to review and pairs matched automatically" loading="lazy">
+            <img class="shot-dark" src="images/ipad-reconcile-dark.jpg" alt="Reconcile on iPad in dark mode" loading="lazy">
+          </div>
+        </div>
+        <figcaption><span class="device-tag"><span>iPad</span></span> Reconcile on iPad: the same four counts as on the Mac, each pair with the reason it's there and one button to settle it.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -816,27 +895,45 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
           </div>
         </article>
 
-        <article class="tile span-3">
-          <p class="eyebrow">Budget</p>
-          <h3>Budgets that remember every month.</h3>
-          <p>Raise this month's grocery budget and it carries into the months after. Change a past month and only that month changes. Bars go amber at 85% and red over budget, with six months of history beside each category.</p>
+        <article class="tile span-6 wide">
+          <div class="wide-text">
+            <div>
+              <p class="eyebrow">Budget · Mac and iPad</p>
+              <h3>Budgets that remember every month.</h3>
+            </div>
+            <p>Start with what you expect to earn, give each category its share, and see what's left to budget. Raise this month's grocery budget and it carries into the months after; change a past month and only that month changes. Bars go amber at 85% and red over budget, with six months of history beside each category.</p>
+          </div>
+          <div class="tablet flat">
+            <div class="screen">
+              <img class="shot-light" src="images/ipad-budget-light.jpg" alt="The Budget page on iPad: expected income minus budgeted equals left to budget, then spending by category with progress bars and six months of history" loading="lazy">
+              <img class="shot-dark" src="images/ipad-budget-dark.jpg" alt="The Budget page on iPad in dark mode" loading="lazy">
+            </div>
+          </div>
+        </article>
+
+        <article class="tile span-2">
+          <p class="eyebrow">Bills · iPhone</p>
+          <h3>Every bill, found for you.</h3>
+          <p>DekkoBook spots recurring charges by their rhythm and lays out the month: what's been seen, what's still to come, and anything that looks missed. Mark Paid fills in the purchase for you.</p>
           <div class="shot-inline">
             <div class="phone"><div class="screen">
-              <img class="shot-light" src="images/budget-light.jpg" alt="DekkoBook Budget tab: $873.65 spent of $12,845 budgeted, with category bars" loading="lazy">
-              <img class="shot-dark" src="images/budget-dark.jpg" alt="DekkoBook Budget tab in dark mode" loading="lazy">
+              <img class="shot-light" src="images/bills-light.jpg" alt="DekkoBook Bills tab on iPhone: November calendar with seen and expected bills" loading="lazy">
+              <img class="shot-dark" src="images/bills-dark.jpg" alt="DekkoBook Bills tab on iPhone in dark mode" loading="lazy">
             </div></div>
           </div>
         </article>
 
-        <article class="tile span-3">
-          <p class="eyebrow">Bills</p>
-          <h3>A calendar of every bill, found for you.</h3>
-          <p>DekkoBook spots recurring charges by their rhythm and lays the month out: what's been seen, what's still to come, and anything that looks missed. Mark Paid fills in the purchase for you. Bills that come quarterly or yearly show their share of an average month.</p>
+        <article class="tile span-4">
+          <p class="eyebrow">Reports · Mac and iPad</p>
+          <h3>Where the money went, at a glance.</h3>
+          <p>Five reports from the same figures as your budget: By Category, Over Time, In vs. Out, Top Payees and Business. Pick a range, tap a bar to see its transactions, and fix a row right there.</p>
           <div class="shot-inline">
-            <div class="phone"><div class="screen">
-              <img class="shot-light" src="images/bills-light.jpg" alt="DekkoBook Bills tab: November calendar with seen and expected bills" loading="lazy">
-              <img class="shot-dark" src="images/bills-dark.jpg" alt="DekkoBook Bills tab in dark mode" loading="lazy">
-            </div></div>
+            <div class="tablet flat">
+              <div class="screen">
+                <img class="shot-light" src="images/ipad-reports-light.jpg" alt="Reports on iPad: spending by category for the last six months, as bars and a table" loading="lazy">
+                <img class="shot-dark" src="images/ipad-reports-dark.jpg" alt="Reports on iPad in dark mode" loading="lazy">
+              </div>
+            </div>
           </div>
         </article>
 
@@ -869,7 +966,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
         <article class="tile span-3">
           <p class="eyebrow">Import</p>
           <h3>Statements in, on any device.</h3>
-          <p>Use Open in DekkoBook from Mail, Files or Safari, or drop a file on the Mac. Checking statements are verified line by line against the bank's running balance, and an import that doesn't add up is refused, showing the first line that breaks.</p>
+          <p>Use Open in DekkoBook from Mail, Files or Safari on iPhone and iPad, or drop a file on the Mac. Checking statements are verified line by line against the bank's running balance, and an import that doesn't add up is refused, showing the first line that breaks.</p>
           <div class="import-mock">
             <div class="line"><span>Statement, Oct 8 – Nov 8</span><span class="num">58 lines</span></div>
             <div class="line ok"><span>✓ Running balance checks out</span><span class="num">$2,912.40</span></div>
@@ -900,7 +997,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
       </div>
       <div class="privacy-grid">
         <div><span class="k">Bank</span><h3>No bank login, ever</h3><p>DekkoBook never sees your bank username or password and never connects to your bank. You download statements yourself and choose what to import.</p></div>
-        <div><span class="k">Storage</span><h3>Your devices, your iCloud</h3><p>The ledger lives on your Mac and iPhone and syncs through the private iCloud database of your own Apple Account. We have no server to store it on.</p></div>
+        <div><span class="k">Storage</span><h3>Your devices, your iCloud</h3><p>The ledger lives on your Mac, iPad and iPhone and syncs through the private iCloud database of your own Apple Account. We have no server to store it on.</p></div>
         <div><span class="k">Tracking</span><h3>No analytics, no ads</h3><p>No trackers, no usage reports, no account to create with us. DekkoBook makes no network calls of its own.</p></div>
         <div><span class="k">Statements</span><h3>Only the last four</h3><p>When a statement is imported, DekkoBook keeps the last four digits of the account number and drops the rest.</p></div>
         <div><span class="k">Safety</span><h3>Local backups, built in</h3><p>Your Mac saves a complete backup of the ledger each day you open DekkoBook, after every import and before every upgrade, and keeps the last 30. Pick a folder on a USB drive or in iCloud Drive and each one is copied there too. If iCloud ever wipes a device's copy, DekkoBook saves a backup first and offers to put back anything that hadn't synced.</p></div>
@@ -912,26 +1009,61 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
   <section id="devices">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Mac and iPhone</p>
-        <h2>Set it up on the Mac. Keep up on the iPhone.</h2>
-        <p class="lede">One ledger on both, kept in step through iCloud. A purchase logged at the register shows up on the Mac before you get home.</p>
+        <p class="eyebrow">Mac, iPad and iPhone</p>
+        <h2>One ledger, three devices.</h2>
+        <p class="lede">The same register on each, kept in step through your own iCloud. Set it up on the Mac, settle up on the iPad, and log at the checkout on the iPhone. A purchase logged in the store shows up on the others before you get home.</p>
       </div>
       <div class="devices">
         <div class="device">
+          <div class="device-art mac-mini" aria-hidden="true">
+            <div class="mac-bar"><i></i><i></i><i></i></div>
+            <div class="mini-body">
+              <div class="mini-side"><span class="on">Register</span><span>Reconcile</span><span>Budget</span><span>Bills</span><span>Reports</span></div>
+              <div class="mini-rows"><span></span><span></span><span class="g"></span><span></span><span class="g"></span><span></span></div>
+            </div>
+          </div>
           <span class="k">Mac · macOS 14 or later</span>
           <h3>Set it up, check it, keep it tidy.</h3>
-          <ul class="plain" style="margin:0;padding-left:1.1em;color:var(--muted);display:grid;gap:6px">
+          <ul class="plain">
             <li>The full register, with running balance</li>
+            <li>Quick Add with ⌘N, in its own small window</li>
             <li>Reconcile, Rules and Find Duplicates</li>
-            <li>Budget, Bills and the Business report</li>
-            <li>Statement import and backups</li>
+            <li>Budget, Bills and Reports</li>
+            <li>Statement import and daily backups</li>
             <li>Desktop widgets and a menu bar control</li>
           </ul>
         </div>
         <div class="device">
+          <div class="device-art">
+            <div class="tablet flat">
+              <div class="screen">
+                <img class="shot-light" src="images/ipad-bills-light.jpg" alt="Bills on iPad: a month calendar of recurring bills beside a checklist in date order" loading="lazy">
+                <img class="shot-dark" src="images/ipad-bills-dark.jpg" alt="Bills on iPad in dark mode" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <span class="k">iPad · iPadOS 17 or later</span>
+          <h3>The Mac's screens, on the couch.</h3>
+          <ul class="plain">
+            <li>The register with the Mac's columns and balance</li>
+            <li>A Reconcile tab: review, add or ignore bank lines</li>
+            <li>The Budget page and the Bills calendar, full size</li>
+            <li>Reports, with drill-in to every transaction</li>
+            <li>Merchant rules and statement import</li>
+          </ul>
+        </div>
+        <div class="device">
+          <div class="device-art">
+            <div class="phone small">
+              <div class="screen">
+                <img class="shot-light" src="images/budget-light.jpg" alt="DekkoBook Budget tab on iPhone: spending against the month's budgets, with category bars" loading="lazy">
+                <img class="shot-dark" src="images/budget-dark.jpg" alt="DekkoBook Budget tab on iPhone in dark mode" loading="lazy">
+              </div>
+            </div>
+          </div>
           <span class="k">iPhone · iOS 17 or later</span>
           <h3>Log, glance, and settle up anywhere.</h3>
-          <ul class="plain" style="margin:0;padding-left:1.1em;color:var(--muted);display:grid;gap:6px">
+          <ul class="plain">
             <li>Log, Register, Budget, Bills and Settings tabs</li>
             <li>Log Purchase with Siri and the Action button</li>
             <li>Review pairs, add or ignore bank lines</li>
@@ -939,7 +1071,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
             <li>Home Screen, Lock Screen and Control Center</li>
           </ul>
         </div>
-        <p class="sync-line">Synced through your private iCloud · Light and dark · Follows your system</p>
+        <p class="sync-line">One ledger, synced through your private iCloud · Light and dark · Follows your system</p>
       </div>
     </div>
   </section>
@@ -985,11 +1117,11 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
         </details>
         <details>
           <summary>Do I need a Mac?</summary>
-          <p>For now, yes. A new ledger starts on a Mac, where you set up accounts and rules. After that, the iPhone app does the day-to-day: logging, budgets, bills, review and imports.</p>
+          <p>For now, yes. A new ledger starts on a Mac, where you set up accounts and rules. After that, the iPhone and iPad apps do the day-to-day: logging, budgets, bills, review and imports, and the iPad adds Reconcile, Reports and Rules.</p>
         </details>
         <details>
           <summary>Can two people share one ledger?</summary>
-          <p>A shared household ledger, where two people log into one register and stay in sync, is the next big piece of work. Today, one person's ledger syncs across their own Mac and iPhone.</p>
+          <p>A shared household ledger, where two people log into one register and stay in sync, is the next big piece of work. Today, one person's ledger syncs across their own Mac, iPad and iPhone.</p>
         </details>
         <details>
           <summary>Is my data backed up? What if iCloud goes down?</summary>
@@ -1010,7 +1142,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
   <section style="padding-top:0">
     <div class="wrap closing">
       <p class="eyebrow">DekkoBook</p>
-      <h2>The checkbook, rebuilt for Mac and iPhone.</h2>
+      <h2>The checkbook, rebuilt for Mac, iPad and iPhone.</h2>
       <p class="lede">Coming to the App Store.</p>
     </div>
   </section>
