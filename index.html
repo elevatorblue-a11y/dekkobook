@@ -567,16 +567,17 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
 .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding-bottom: clamp(56px, 7vw, 104px); }
 .hero-devices { position: relative; padding: 0 0 9% 14%; }
 .hero-devices .tablet { width: 128%; margin: 0; }
-.hero-devices .phone { position: absolute; left: 0; bottom: 0; width: 27%; aspect-ratio: 1320 / 2868; border-radius: 40px; padding: 7px; z-index: 2; margin: 0; transform: none; }
-.hero-devices .phone .screen { border-radius: 33px; }
+.phone, .shot-inline .phone, .device-art .phone.small { border-radius: 15% / 7%; }
+.phone .screen, .shot-inline .phone .screen, .device-art .phone.small .screen { border-radius: 12% / 5.6%; }
+/* Corners scale with the phone, as on a real iPhone (about 12.5% of its width), so a small phone isn't a capsule. */
+.hero-devices .phone { position: absolute; left: 0; bottom: 0; width: 27%; aspect-ratio: 1320 / 2868; border-radius: 15% / 7%; padding: .9%; z-index: 2; margin: 0; transform: none; }
+.hero-devices .phone .screen { border-radius: 12% / 5.6%; }
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-devices { padding: 0 0 12% 10%; margin-top: 16px; }
   .hero-devices .tablet { width: 112%; }
-  .hero-devices .phone { border-radius: 26px; padding: 5px; }
-  .hero-devices .phone .screen { border-radius: 21px; }
 }
-@media (max-width: 560px) { .hero-devices .tablet { border-radius: 18px; padding: 6px; } .hero-devices .tablet .screen { border-radius: 12px; } .hero-devices .phone { border-radius: 18px; padding: 3px; } .hero-devices .phone .screen { border-radius: 15px; } }
+@media (max-width: 560px) { .hero-devices .tablet { border-radius: 18px; padding: 6px; } .hero-devices .tablet .screen { border-radius: 12px; } }
 .device-tag { display: inline-flex; align-items: center; gap: 10px; margin-top: clamp(40px, 5vw, 64px); font-size: .92rem; color: var(--muted); }
 .device-tag span { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
 p.device-tag + .mac { margin-top: 14px; }
