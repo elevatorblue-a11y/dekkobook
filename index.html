@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<html lang="en">
 <meta charset="utf-8">
 <script>
   // Dark is the default look; a visitor who picks Light with the toggle keeps it in this browser.
@@ -61,7 +63,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #071A1E; --bg-2: #0B2328; --surface: #0E282E; --ink: #E7EFED; --muted: #9AB0AF; --faint: #6F8A8A;
+    --bg: #071A1E; --bg-2: #0B2328; --surface: #0E282E; --ink: #E7EFED; --muted: #9AB0AF; --faint: #789494;
     --line: rgba(231, 239, 237, .1); --line-strong: rgba(231, 239, 237, .2);
     --accent: #5DC097; --accent-soft: rgba(93, 192, 151, .14); --pending: #5AA2F0; --review: #F0A050; --miss: #E9785C;
     --tile-top: #173F46; --tile-bottom: #081C21;
@@ -71,7 +73,7 @@
   }
 }
 :root[data-theme="dark"] {
-  --bg: #071A1E; --bg-2: #0B2328; --surface: #0E282E; --ink: #E7EFED; --muted: #9AB0AF; --faint: #6F8A8A;
+  --bg: #071A1E; --bg-2: #0B2328; --surface: #0E282E; --ink: #E7EFED; --muted: #9AB0AF; --faint: #789494;
   --line: rgba(231, 239, 237, .1); --line-strong: rgba(231, 239, 237, .2);
   --accent: #5DC097; --accent-soft: rgba(93, 192, 151, .14); --pending: #5AA2F0; --review: #F0A050; --miss: #E9785C;
   --tile-top: #173F46; --tile-bottom: #081C21;
@@ -281,7 +283,7 @@ nav.top { position: relative; z-index: 2; display: flex; align-items: center; ju
 .chips span { font-size: .76rem; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
 .chips .on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .table-scroll { overflow-x: auto; }
-table.reg { width: 100%; border-collapse: collapse; font-size: .84rem; min-width: 720px; }
+table.reg { width: 100%; border-collapse: collapse; font-size: .84rem; line-height: normal; min-width: 720px; }
 .reg th { text-align: left; font-weight: 500; color: var(--faint); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; padding: 8px 10px; border-bottom: 1px solid var(--line); font-family: var(--f-mono); }
 .reg td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .reg td.r, .reg th.r { text-align: right; }
