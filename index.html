@@ -106,7 +106,7 @@ section { padding-block: clamp(72px, 9vw, 128px); }
 
 /* ---------- Hero ---------- */
 .hero {
-  position: relative; overflow: hidden; color: var(--on-tile);
+  position: relative; overflow: hidden; overflow: clip; color: var(--on-tile);
   background:
     radial-gradient(1200px 600px at 85% -10%, rgba(232, 180, 76, .16), transparent 60%),
     radial-gradient(900px 600px at -10% 110%, rgba(47, 138, 103, .25), transparent 60%),
@@ -192,7 +192,7 @@ nav.top { position: relative; z-index: 2; display: flex; align-items: center; ju
   border-radius: 54px; padding: 10px; background: #0b1416;
   box-shadow: 0 0 0 1.5px rgba(246, 239, 221, .14), var(--shadow-lg);
 }
-.phone .screen { width: 100%; height: 100%; border-radius: 44px; overflow: hidden; background: #000; }
+.phone .screen { width: 100%; height: 100%; border-radius: 44px; overflow: hidden; overflow: clip; background: #000; }
 .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .hero .phone { margin-bottom: -150px; transform: rotate(-2deg); }
 .shot-dark { display: none !important; }
@@ -231,7 +231,7 @@ nav.top { position: relative; z-index: 2; display: flex; align-items: center; ju
 @keyframes dot { 0%, 32% { background: var(--pending); } 40%, 92% { background: var(--accent); } 100% { background: var(--pending); } }
 
 /* ---------- Different ---------- */
-.versus { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+.versus { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: var(--radius); overflow: hidden; overflow: clip; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
 .versus > div { padding: clamp(24px, 3.5vw, 44px); display: grid; gap: 26px; align-content: start; }
 .versus .them { background: var(--bg-2); }
 .versus h3 { font-size: var(--step-2); }
@@ -257,7 +257,7 @@ nav.top { position: relative; z-index: 2; display: flex; align-items: center; ju
 .step .meta { font-family: var(--f-mono); font-size: .74rem; color: var(--faint); letter-spacing: .02em; margin-top: 4px; }
 
 /* Mac register mock */
-.mac { margin-top: clamp(40px, 5vw, 64px); border-radius: 16px; overflow: hidden; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg); }
+.mac { margin-top: clamp(40px, 5vw, 64px); border-radius: 16px; overflow: hidden; overflow: clip; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg); }
 .mac-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
 .mac-bar i { width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; }
 .mac-bar i:nth-child(2) { background: #FEBC2E; } .mac-bar i:nth-child(3) { background: #28C840; }
@@ -306,7 +306,7 @@ table.reg { width: 100%; border-collapse: collapse; font-size: .84rem; line-heig
 
 /* ---------- Matching ---------- */
 .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.kind { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); display: grid; gap: 16px; align-content: start; position: relative; overflow: hidden; }
+.kind { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); display: grid; gap: 16px; align-content: start; position: relative; overflow: hidden; overflow: clip; }
 .kind-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .kind h3 { font-size: 1.5rem; display: flex; align-items: center; gap: 12px; }
 .petal { width: 22px; height: 22px; border-radius: 7px 7px 7px 7px; background: var(--p); flex: none; box-shadow: inset 0 -2px 0 rgba(0,0,0,.08); }
@@ -338,7 +338,7 @@ table.reg { width: 100%; border-collapse: collapse; font-size: .84rem; line-heig
 /* ---------- Features bento ---------- */
 .features { background: var(--bg-2); }
 .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
-.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 34px); display: grid; gap: 14px; align-content: start; overflow: hidden; min-width: 0; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 34px); display: grid; gap: 14px; align-content: start; overflow: hidden; overflow: clip; min-width: 0; }
 .tile h3 { font-size: var(--step-2); letter-spacing: -.02em; }
 .tile p { color: var(--muted); }
 .tile ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: .95rem; color: var(--muted); }
@@ -384,10 +384,10 @@ table.reg { width: 100%; border-collapse: collapse; font-size: .84rem; line-heig
 .import-mock .skip { color: var(--faint); }
 
 /* ---------- Privacy ---------- */
-.privacy { background: linear-gradient(170deg, var(--tile-bottom), #06171b); color: var(--on-tile); position: relative; overflow: hidden; }
+.privacy { background: linear-gradient(170deg, var(--tile-bottom), #06171b); color: var(--on-tile); position: relative; overflow: hidden; overflow: clip; }
 .privacy .eyebrow { color: var(--gold); }
 .privacy .lede { color: var(--on-tile-muted); }
-.privacy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: rgba(246, 239, 221, .1); border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(246, 239, 221, .1); }
+.privacy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: rgba(246, 239, 221, .1); border-radius: var(--radius); overflow: hidden; overflow: clip; border: 1px solid rgba(246, 239, 221, .1); }
 .privacy-grid > div { background: rgba(6, 23, 27, .65); padding: clamp(22px, 3vw, 34px); display: grid; gap: 10px; align-content: start; }
 .privacy-grid h3 { font-size: 1.3rem; letter-spacing: -.015em; }
 .privacy-grid p { color: var(--on-tile-muted); font-size: .98rem; }
@@ -527,7 +527,18 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
     .privacy-grid > div:nth-child(3n) { animation-range: entry 16% cover 42%; }
 
     /* Register rows type themselves in. */
-    .reg tbody tr { animation: row-in linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+    /* Timed by the Mac window on the page: the table's own sideways scroller never scrolls down, so view() there stuck rows partway. */
+    .mac { view-timeline: --mac-window block; }
+    .reg tbody tr { animation: row-in linear both; animation-timeline: --mac-window; animation-range: entry 20% cover 35%; }
+    .reg tbody tr:nth-child(2) { animation-range: entry 26% cover 38%; }
+    .reg tbody tr:nth-child(3) { animation-range: entry 29% cover 39.5%; }
+    .reg tbody tr:nth-child(4) { animation-range: entry 32% cover 41%; }
+    .reg tbody tr:nth-child(5) { animation-range: entry 35% cover 42.5%; }
+    .reg tbody tr:nth-child(6) { animation-range: entry 38% cover 44%; }
+    .reg tbody tr:nth-child(7) { animation-range: entry 41% cover 45.5%; }
+    .reg tbody tr:nth-child(8) { animation-range: entry 44% cover 47%; }
+    .reg tbody tr:nth-child(9) { animation-range: entry 47% cover 48.5%; }
+    .reg tbody tr:nth-child(10) { animation-range: entry 50% cover 50%; }
   }
 }
 @keyframes hero-text { to { transform: translateY(-48px); opacity: .35; } }
@@ -561,7 +572,7 @@ main { overflow-x: clip; } /* cards sliding in from the side never widen the pag
   box-shadow: 0 0 0 1.5px rgba(246, 239, 221, .14), var(--shadow-lg);
 }
 /* The screen takes the pictures' own shape (1600 × 1173), so no browser trims their edges. */
-.tablet .screen { width: 100%; aspect-ratio: 1600 / 1173; border-radius: 19px; overflow: hidden; background: #000; }
+.tablet .screen { width: 100%; aspect-ratio: 1600 / 1173; border-radius: 19px; overflow: hidden; overflow: clip; background: #000; }
 .tablet img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .tablet.flat { box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-lg); }
 
@@ -611,7 +622,7 @@ p.device-tag + .mac { margin-top: 14px; }
 .tile.span-2 .shot-inline .phone { width: min(230px, 100%); margin-bottom: -190px; }
 @media (max-width: 1020px) { .tile.span-2 .shot-inline .phone { margin-bottom: -260px; } }
 .devices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.device-art { height: 230px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; margin: -6px -6px 6px; padding: 6px 6px 0; }
+.device-art { height: 230px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; overflow: clip; margin: -6px -6px 6px; padding: 6px 6px 0; }
 .device-art .tablet { width: 100%; }
 .device-art .phone.small { width: 150px; border-radius: 30px; padding: 6px; margin-bottom: -130px; box-shadow: 0 0 0 1px var(--line-strong), var(--shadow); }
 .device-art .phone.small .screen { border-radius: 25px; }
