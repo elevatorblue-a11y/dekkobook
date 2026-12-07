@@ -37,6 +37,9 @@
   --accent-soft: rgba(47, 138, 103, .12);
   --pending: #2F7BD8;
   --review: #D9822B;
+  --review-ink: #9A5512;        /* light-only text shades: 4.5:1 or better on their light backgrounds */
+  --gold-ink: #86600F;
+  --side-ink: #4A5E61;
   --miss: #C4553A;
   --gold: #E8B44C;
   --cream: #F6EFDD;
@@ -66,7 +69,7 @@
   :root:not([data-theme="light"]) {
     --bg: #071A1E; --bg-2: #0B2328; --surface: #0E282E; --ink: #E7EFED; --muted: #9AB0AF; --faint: #789494;
     --line: rgba(231, 239, 237, .1); --line-strong: rgba(231, 239, 237, .2);
-    --accent: #5DC097; --accent-ink: #5DC097; --accent-soft: rgba(93, 192, 151, .14); --pending: #5AA2F0; --review: #F0A050; --miss: #E9785C;
+    --accent: #5DC097; --accent-ink: #5DC097; --accent-soft: rgba(93, 192, 151, .14); --pending: #5AA2F0; --review: #F0A050; --miss: #E9785C; --review-ink: initial; --gold-ink: initial; --side-ink: #9AB0AF; --on-accent: #071A1E;
     --tile-top: #173F46; --tile-bottom: #081C21;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -12px rgba(0, 0, 0, .6);
     --shadow-lg: 0 2px 4px rgba(0, 0, 0, .3), 0 40px 80px -24px rgba(0, 0, 0, .8);
@@ -76,7 +79,7 @@
 :root[data-theme="dark"] {
   --bg: #071A1E; --bg-2: #0B2328; --surface: #0E282E; --ink: #E7EFED; --muted: #9AB0AF; --faint: #789494;
   --line: rgba(231, 239, 237, .1); --line-strong: rgba(231, 239, 237, .2);
-  --accent: #5DC097; --accent-ink: #5DC097; --accent-soft: rgba(93, 192, 151, .14); --pending: #5AA2F0; --review: #F0A050; --miss: #E9785C;
+  --accent: #5DC097; --accent-ink: #5DC097; --accent-soft: rgba(93, 192, 151, .14); --pending: #5AA2F0; --review: #F0A050; --miss: #E9785C; --review-ink: initial; --gold-ink: initial; --side-ink: #9AB0AF; --on-accent: #071A1E;
   --tile-top: #173F46; --tile-bottom: #081C21;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -12px rgba(0, 0, 0, .6);
   --shadow-lg: 0 2px 4px rgba(0, 0, 0, .3), 0 40px 80px -24px rgba(0, 0, 0, .8);
@@ -269,8 +272,8 @@ nav.top { position: relative; z-index: 2; display: flex; align-items: center; ju
 .mac-side div > span { display: flex; align-items: center; gap: 8px; margin-right: auto; }
 .mac-side svg { width: 15px; height: 15px; fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .mac-side .on { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
-.mac-side em { font-style: normal; font-family: var(--f-mono); font-size: .72rem; color: var(--faint); width: 22px; text-align: right; }
-.mac-side i { font-style: normal; font-size: .7rem; font-weight: 600; color: var(--muted); background: var(--line); border-radius: 999px; padding: 0 6px; }
+.mac-side em { font-style: normal; font-family: var(--f-mono); font-size: .72rem; color: var(--side-ink, var(--faint)); width: 22px; text-align: right; }
+.mac-side i { font-style: normal; font-size: .7rem; font-weight: 600; color: var(--side-ink, var(--muted)); background: var(--line); border-radius: 999px; padding: 0 6px; }
 .mac-side .mac-settings { align-self: end; color: var(--muted); }
 .mac-side .mac-settings svg { stroke: var(--muted); }
 .mac-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -294,10 +297,10 @@ table.reg { width: 100%; border-collapse: collapse; font-size: .84rem; line-heig
 .reg .cat { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
 .reg .cat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--faint)); }
 .reg .st { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font-size: 10px; font-weight: 700; }
-.st.cl { background: var(--accent); color: #fff; }
+.st.cl { background: var(--accent); color: var(--on-accent, #fff); }
 .st.pe { background: var(--pending); width: 9px; height: 9px; margin: 4.5px; }
 .st.nl { border: 1.5px dashed var(--faint); color: var(--faint); }
-.st.ca { border: 1.5px solid var(--gold); color: var(--gold); }
+.st.ca { border: 1.5px solid var(--gold-ink, var(--gold)); color: var(--gold-ink, var(--gold)); }
 .reg tr.month td { color: var(--accent-ink); font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; padding-top: 14px; border-bottom: none; }
 .reg .bal { color: var(--muted); }
 .reg .in { color: var(--accent-ink); }
@@ -316,7 +319,7 @@ table.reg { width: 100%; border-collapse: collapse; font-size: .84rem; line-heig
 .petal.round-tl { border-top-left-radius: 14px; }
 .outcome { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
 .outcome.auto { background: var(--accent-soft); color: var(--accent-ink); }
-.outcome.ask { background: color-mix(in srgb, var(--review) 15%, transparent); color: var(--review); }
+.outcome.ask { background: color-mix(in srgb, var(--review) 15%, transparent); color: var(--review-ink, var(--review)); }
 .kind p { color: var(--muted); }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
 .pair > div { background: var(--bg); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; min-width: 0; }
@@ -329,7 +332,7 @@ table.reg { width: 100%; border-collapse: collapse; font-size: .84rem; line-heig
 .reason .q { font-weight: 600; }
 .reason .btns { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
 .reason .btns span { font-size: .78rem; padding: 4px 10px; border-radius: 8px; background: var(--bg-2); color: var(--muted); }
-.reason .btns span:first-child { background: var(--accent); color: #fff; }
+.reason .btns span:first-child { background: var(--accent-ink); color: var(--on-accent, #fff); }
 .rules-strip { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .rules-strip div { padding: 22px 24px; border-radius: var(--radius); border: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
 .rules-strip h4 { margin: 0; font-size: 1rem; font-weight: 600; }
@@ -375,7 +378,7 @@ table.reg { width: 100%; border-collapse: collapse; font-size: .84rem; line-heig
 .widget.counts { gap: 6px; }
 .widget.counts div { display: flex; justify-content: space-between; }
 .widget.counts .num { font-weight: 500; }
-.control { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 2rem; font-weight: 300; align-self: center; }
+.control { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent, #fff); font-size: 2rem; font-weight: 300; align-self: center; }
 
 /* Import mock */
 .import-mock { display: grid; gap: 8px; padding: 16px; border-radius: 18px; background: var(--bg); border: 1px solid var(--line); font-size: .86rem; }
@@ -433,6 +436,7 @@ footer .brand svg { width: 28px; height: 28px; }
 .watch-list strong { font-weight: 600; }
 .watch-list span { font-size: var(--step--1); color: var(--muted); }
 .watch-list small { font-family: var(--f-mono); font-size: .75rem; color: var(--faint); }
+.watch-list button[aria-current="true"] small { color: var(--muted); }
 .videos-note { margin-top: 18px; font-size: var(--step--1); color: var(--faint); }
 @media (max-width: 860px) {
   .watch { grid-template-columns: none; }
@@ -832,7 +836,7 @@ p.device-tag + .mac { margin-top: 14px; }
         <span><span class="st pe" style="display:inline-block;border-radius:50%;background:var(--pending);width:9px;height:9px"></span> Pending: logged, waiting for the bank</span>
         <span style="color:var(--accent-ink)">✓ <span style="color:var(--muted)">Cleared: matched to a bank line</span></span>
         <span>? Not logged: the bank has it, you don't</span>
-        <span style="color:var(--gold)">$ <span style="color:var(--muted)">Cash: never needs a statement</span></span>
+        <span style="color:var(--gold-ink, var(--gold))">$ <span style="color:var(--muted)">Cash: never needs a statement</span></span>
       </div>
     </div>
   </section>
